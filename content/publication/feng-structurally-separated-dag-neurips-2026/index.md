@@ -15,17 +15,17 @@ year: '2026'
 url: /feng-structurally-separated-dag-neurips-2026/
 url_pdf: 'https://arxiv.org/abs/2611.10860'
 url_project: '/feng-structurally-separated-dag-neurips-2026/'
-abstract: 'Continuous DAG learners such as NOTEARS and DAGMA enforce acyclicity through a single scalar function of the weighted adjacency, which pools walk evidence early and makes the penalty depend on cycle length, repeated cycle traversals and edge magnitude. We propose SMNC, which separates each edge into a signed magnitude and a structural gate and adds a matrix-valued closure head on the gate: a max-plus repeated-squaring scan computes per-pair multi-hop reachability logits, which are normalized by their path-length budget and supervised directly alongside a DAGMA-style log-det barrier. We show that the hard scan recovers best-path scores exactly and that the normalized cycle logits are bounded independently of cycle length. On cue-free synthetic Gaussian linear and nonlinear benchmarks, SMNC improves over DAGMA on denser graphs and stays close to it on sparse ones.'
+abstract: 'Continuous DAG learning commonly enforces acyclicity through scalar functions of a weighted adjacency that aggregate evidence from weighted closed walks. We add a complementary layer: matrix-valued closure logits—explicit multi-hop structural relation scores for each ordered pair—supervised alongside data fit, sparsity, and a DAGMA-style barrier on the weighted adjacency. The distinction is not scalarization of the overall objective but how path evidence is represented and exposed before aggregation. SMNC (scale-normalized multi-scale closure) builds these scores on a structural gate by repeated squaring in log space and divides each scale by its path-length budget, counteracting product-style attenuation along long cycles; diagonal entries support node-wise cycle supervision and off-diagonals optional pairwise reachability cues. In the linear model, a bounded structure–magnitude factorization ties strong effective edges to strong gates; a nonlinear induced gate offers another construction with the same intent. For sufficiently strong cycles, normalized logits admit a length-independent lower bound; under a unique-active-cycle assumption, the hard final-scale readout yields a polynomial log-gate gradient factor rather than exponential product-style decay. On cue-free, unstandardized Gaussian linear and nonlinear ER benchmarks, these models improve over DAGMA, run with default hyperparameters at a reduced budget, on denser graphs and are close to it on sparse ones.'
 summary: 'Continuous DAG learning with a structural gate and a matrix-valued, length-normalized closure head that scores multi-hop reachability per node pair. Improves over DAGMA on denser graphs and stays close on sparse ones.'
 ---
 
 ## Overview {#overview}
 
-**SMNC** (Structurally separated DAG learning with **M**ulti-scale **N**ormalized **C**losure) is a continuous-optimization method for learning a **directed acyclic graph** from observational data.
+**SMNC** (scale-normalized multi-scale closure) is a continuous-optimization method for learning a **directed acyclic graph** from observational data.
 
 Methods such as NOTEARS and DAGMA enforce acyclicity with a **single scalar** function of the weighted adjacency. That scalar pools all walk evidence at once, so the penalty a cycle receives depends on its **length**, on how many times walks **repeat** it, and on the **magnitude** of its edges, rather than on whether the cycle is structurally present. SMNC keeps a DAGMA-style barrier but adds a **matrix of per-pair closure logits**, computed on a separate **structural gate**, that can be supervised directly.
 
-Accepted to **NeurIPS 2026**.
+Accepted to **NeurIPS 2026** (33 pages, 7 figures).
 
 ---
 
