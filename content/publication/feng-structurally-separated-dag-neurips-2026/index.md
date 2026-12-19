@@ -3,6 +3,7 @@ title: "Structurally Separated DAG Learning with Multi-Scale Normalized Closure"
 author: ["Hao Yan"]
 tags: ["Software", "Causal", "DAG-Learning", "NeurIPS"]
 draft: false
+featured: true
 layout: 'project-page'
 authors:
 - Shuai Feng
@@ -10,7 +11,7 @@ authors:
 publication_types:
 - paper-conference
 publication: '*Advances in Neural Information Processing Systems (NeurIPS)*'
-date: '2026-09-01'
+date: '2026-11-01'
 year: '2026'
 url: /feng-structurally-separated-dag-neurips-2026/
 url_pdf: 'https://arxiv.org/abs/2611.10860'

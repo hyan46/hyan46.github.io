@@ -7,7 +7,7 @@ title: Featured Publications
 subtitle: ""
 content:
   page_type: publication
-  count: 3
+  count: 4
   filters:
     featured_only: true
     author: ""
