@@ -35,9 +35,9 @@ Continuous DAG learners such as NOTEARS and DAGMA enforce acyclicity with one sc
 
 ---
 
-## One matrix, two jobs {#idea}
+## The causal reachability matrix: one matrix, two jobs {#idea}
 
-SMNC computes one matrix of closure logits $S$ on the structural gate $G$. Entry $S_{ij}$ is a budget-normalized score of the best directed route from $i$ to $j$ within a hop budget (a soft best route in training, exact in the hard limit), so the matrix records who reaches whom. Its diagonal and its off-diagonal entries do different work.
+SMNC's central object is a **causal reachability matrix** $S$, computed on the structural gate $G$; the paper calls its entries *closure logits*, or soft multi-hop reachability logits. It is a differentiable, multi-hop version of the classical reachability matrix $\bar R$, where $\bar R_{ij}=1$ exactly when a directed path leads from $i$ to $j$. Entry $S_{ij}$ is a budget-normalized score of the best directed route from $i$ to $j$ within a hop budget (a soft best route in training, exact in the hard limit), so the matrix records who reaches whom. Its entries are margin-style logits for the losses, not calibrated probabilities. Its diagonal and its off-diagonal entries do different work.
 
 {{< rawhtml >}}
 <style>
@@ -70,13 +70,13 @@ SMNC computes one matrix of closure logits $S$ on the structural gate $G$. Entry
 </div>
 {{< /rawhtml >}}
 
-{{< figure src="figures/poster_closure_matrix.png" link="figures/poster_closure_matrix.png" alt="Poster panel: a four-node cycle with gates 0.8, 0.8, 0.8 and 0.2, and three 4-by-4 matrices U0, U1, U2 for hop budgets 1, 2 and 4. In U2 the diagonal cells are pink and hold the cycle evidence minus 2.28; the off-diagonal cells are blue and hold reachability scores." caption=`<span class="figure-number">From the poster: </span>**closure at work on a toy.** Repeated squaring builds $U^{(k)}$, the soft best log-score of routes within $2^k$ hops. The **diagonal** (pink) holds cycle evidence, which is divided by the hop budget and fed to the cycle loss $\mathcal{L}_{\mathrm{cyc}}$. The **off-diagonal** entries (blue) hold reachability, where a cue such as $1\leadsto 3$ would act.` width="100%" >}}
+{{< figure src="figures/poster_closure_matrix.png" link="figures/poster_closure_matrix.png" alt="Poster panel: a four-node cycle with gates 0.8, 0.8, 0.8 and 0.2, and three 4-by-4 matrices U0, U1, U2 for hop budgets 1, 2 and 4. In U2 the diagonal cells are pink and hold the cycle evidence minus 2.28; the off-diagonal cells are blue and hold reachability scores." caption=`<span class="figure-number">From the poster: </span>**the reachability matrix at work on a toy.** Repeated squaring builds $U^{(k)}$, the soft best log-score of routes within $2^k$ hops. The **diagonal** (pink) holds cycle evidence, which is divided by the hop budget and fed to the cycle loss $\mathcal{L}_{\mathrm{cyc}}$. The **off-diagonal** entries (blue) hold reachability, where a cue such as $1\leadsto 3$ would act.` width="100%" >}}
 
 The main synthetic benchmark results ([Results](#results)) use only the diagonal (cue-free). The off-diagonal cue channel is evaluated on Sachs and in one synthetic oracle-cue ablation ([Appendix D.4](#cue-ablation)).
 
 ---
 
-## Try it: the closure matrix {#try-it}
+## Try it: the reachability matrix {#try-it}
 
 A graph is acyclic exactly when no node can reach itself, that is, when the diagonal of its reachability matrix is zero. The off-diagonal entries say who reaches whom, the form pairwise causal knowledge usually takes. In the widget, the diagonal flags the nodes on a cycle, and choosing a cue shows how a reachability target on an off-diagonal entry differs from a direct-edge label. It is a toy illustration on a small hand-made graph; it is not data or a result from the paper.
 
@@ -85,7 +85,7 @@ A graph is acyclic exactly when no node can reach itself, that is, when the diag
   <iframe
     id="smnc-explorer-frame"
     src="/demo/smnc-closure-lab/explorer.html"
-    title="SMNC closure matrix explorer (toy illustration)"
+    title="SMNC reachability matrix explorer (toy illustration)"
     style="width:100%;height:840px;border:none;display:block;"
     scrolling="no"
     loading="lazy">
@@ -101,7 +101,7 @@ A graph is acyclic exactly when no node can reach itself, that is, when the diag
 
 Methods such as NOTEARS and DAGMA enforce acyclicity through a scalar function of the weighted adjacency $A$ (a trace, log-determinant or spectral quantity) that aggregates evidence from weighted closed walks. Three effects can arise from this pooling (Figure 1): the signal a cycle receives can depend strongly on its **length**, on **repeated traversals** of the same cycle (most acute for the log-det barrier near its domain boundary), and on edge **magnitudes**. This does not imply that DAGMA's scalar barrier is inherently defective, and SMNC keeps a DAGMA-style barrier on $A$.
 
-What SMNC changes is how path evidence is represented before it is pooled. It computes a matrix of closure logits on a structural gate $G$, one score per ordered pair $(i,j)$. The diagonal entries give a node-wise cycle loss. The off-diagonal entries can optionally take pairwise reachability cues ("$i$ is upstream of $j$") as targets. The scores are built by repeated squaring in log space, and each dyadic scale $k$ is divided by its hop budget $2^{\gamma k}$ ($\gamma=1$ in all runs). This counteracts the product-style shrinkage of raw closure scores along long cycles. The divisor is the scale's budget, not the cycle's own length.
+What SMNC changes is how path evidence is represented before it is pooled. It computes a matrix of closure logits on a structural gate $G$, one score per ordered pair $(i,j)$: the causal reachability matrix. The diagonal entries give a node-wise cycle loss. The off-diagonal entries can optionally take pairwise reachability cues ("$i$ is upstream of $j$") as targets. The scores are built by repeated squaring in log space, and each dyadic scale $k$ is divided by its hop budget $2^{\gamma k}$ ($\gamma=1$ in all runs). This counteracts the product-style shrinkage of raw closure scores along long cycles. The divisor is the scale's budget, not the cycle's own length.
 
 In the paper, SMNC is the closure head. The evaluated models are **bounded WG + SMNC** (linear SEMs, with a bounded structure–magnitude factorization $A=W_f(M)\circ G(Z)$) and **induced + SMNC** (nonlinear SEMs, with a gate induced from the network's first-layer weight norms).
 
