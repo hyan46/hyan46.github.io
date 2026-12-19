@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMNC cycle-breaking simulator (page toy)</title>
+<meta name="description" content="Embeddable cycle-breaking simulator from the SMNC closure lab: gradient descent on bare cycles under the NOTEARS, DAGMA and SMNC cycle penalties. A page toy computed in the browser, not a result from the paper.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script>
+function smncRenderMath(){
+  if (typeof renderMathInElement === 'function'){
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false
+    });
+    // keep trailing punctuation on the same line as the formula before it
+    document.querySelectorAll('.katex').forEach(function(k){
+      // auto-render wraps each formula in its own <span>; the punctuation follows that wrapper
+      if (k.parentNode && k.parentNode.tagName === 'SPAN' && k.parentNode.childNodes.length === 1) k = k.parentNode;
+      var n = k.nextSibling, p = k.previousSibling;
+      var m = (n && n.nodeType === 3) ? /^[.,;:)]+/.exec(n.nodeValue) : null;
+      var o = (p && p.nodeType === 3) ? /\($/.exec(p.nodeValue) : null;
+      if (!m && !o) return;
+      var w = document.createElement('span');
+      w.style.whiteSpace = 'nowrap';
+      k.parentNode.insertBefore(w, k);
+      if (o){ w.appendChild(document.createTextNode('(')); p.nodeValue = p.nodeValue.slice(0, -1); }
+      w.appendChild(k);
+      if (m){ w.appendChild(document.createTextNode(m[0])); n.nodeValue = n.nodeValue.slice(m[0].length); }
+    });
+  }
+  if (typeof window.smncReportHeight === 'function') window.smncReportHeight();
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="smncRenderMath()"></script>
+<style>
+/* Widget build of the cycle-breaking simulator (section 05 of ./index.html). Light theme only, to match the host page. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#eceeea; --border:#d9dcd5;
+  --text:#15181a; --text-2:#52584f; --text-3:#787e72;
+  --accent:#4a3aa7; --accent-ink:#ffffff;
+  --s-notears:#2a78d6; --s-dagma:#eb6834; --s-ours:#1baf7a;
+  --thresh:#a8ac9e;
+  --radius:10px;
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{background:#ffffff}
+body{margin:0; background:#ffffff; color:var(--text); font-family:var(--sans); line-height:1.55}
+.wrap{max-width:1040px; margin:0 auto; padding:18px 20px 14px}
+h3{font-family:var(--serif); font-weight:600; text-wrap:balance; color:var(--text); font-size:1.05rem; margin:0 0 4px}
+p{margin:0 0 .9em; color:var(--text-2); max-width:68ch}
+a{color:var(--accent)}
+code, .mono{font-family:var(--mono)}
+[hidden]{display:none!important}
+
+/* simulator */
+.sim-controls{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin:18px 0 20px}
+.sim-controls .grp{display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--text-2)}
+.sim-controls label{font-family:var(--mono); font-size:.72rem; color:var(--text-3); text-transform:uppercase; letter-spacing:.04em}
+.seg{display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden}
+.seg button{font:inherit; font-size:.8rem; padding:6px 12px; border:none; background:var(--surface); color:var(--text-2); cursor:pointer}
+.seg button.active{background:var(--accent); color:var(--accent-ink)}
+.iconbtn{display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:.82rem; padding:7px 13px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer}
+.iconbtn.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent)}
+.iconbtn:active{transform:translateY(1px)}
+input[type=range]{accent-color:var(--accent); width:120px}
+.readout{font-family:var(--mono); font-size:.78rem; color:var(--text); min-width:2.4em; display:inline-block; text-align:right; font-variant-numeric:tabular-nums}
+.step-readout{margin-left:auto; font-family:var(--mono); font-size:.78rem; color:var(--text-3); font-variant-numeric:tabular-nums}
+@media (max-width:480px){
+  .sim-controls div.grp{flex-wrap:wrap}
+  .step-readout{margin-left:0}
+}
+
+.toy-tag{display:inline-block; font-family:var(--mono); font-size:.72rem; color:var(--text-2); border:1px dashed var(--text-3); border-radius:8px; padding:5px 10px; margin:0 0 12px}
+.panels{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+@media (max-width:860px){.panels{grid-template-columns:1fr}}
+.panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.panel .ptitle{display:flex; align-items:center; justify-content:space-between}
+.panel .pname{font-family:var(--mono); font-weight:600; font-size:.86rem}
+.panel .pstatus{font-family:var(--mono); font-size:.68rem; padding:2px 7px; border-radius:99px; border:1px solid var(--border); color:var(--text-3)}
+.panel .pstatus.broken{color:var(--surface); border-color:transparent}
+.panel .psub{font-family:var(--mono); font-size:.66rem; color:var(--text-3); margin-top:-6px; overflow-wrap:anywhere}
+.rings{display:flex; gap:16px; justify-content:center; align-items:flex-end; min-height:250px; flex-wrap:wrap}
+.ring-box{text-align:center}
+.ring-box .lab{font-family:var(--mono); font-size:.64rem; color:var(--text-3); margin-top:2px}
+.ring-box svg{max-width:100%; height:auto}
+.spark{width:100%; height:64px; display:block}
+.spark .axis{stroke:var(--border); stroke-width:1}
+.spark .thresh{stroke:var(--thresh); stroke-width:1; stroke-dasharray:2 3}
+.panel .wreadout{font-family:var(--mono); font-size:.72rem; color:var(--text-2); display:flex; justify-content:space-between}
+
+/* figure */
+.fig{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin:14px 0}
+.fig figcaption{font-size:.82rem; color:var(--text-2); margin-top:10px}
+/* narrow widths: larger chart text, and an HTML legend in place of the small in-plot one */
+.chart-legend{display:none; flex-wrap:wrap; gap:4px 16px; font-family:var(--mono); font-size:.74rem; font-weight:600; margin:0 0 8px}
+.chart-legend i{display:inline-block; width:18px; height:3px; border-radius:2px; vertical-align:3px; margin-right:6px}
+@media (max-width:600px){
+  .chart-legend{display:flex}
+  #breakCurveSvg text{font-size:14px}
+  #breakCurveSvg text[font-weight="600"], #breakCurveSvg line[stroke-width="2.6"]{display:none}
+}
+
+.disclaimer{font-size:.78rem; color:var(--text-3); border-left:2px solid var(--border); padding-left:12px; margin-top:10px}
+.widget-foot{margin:14px 0 0; font-size:.8rem}
+.widget-foot a{font-family:var(--mono); font-size:.78rem; text-decoration:none; border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<main class="wrap" id="simulator">
+    <p>Each toy below is a bare directed cycle (or two disjoint cycles) with no data term and no added barrier: each panel minimizes one cycle penalty alone by plain gradient descent on the edge weights. Every edge starts at 0.999 except one weaker edge at 0.649, and a cycle counts as broken once its weakest edge falls to 0.1, the threshold the paper&rsquo;s probes also use. The three penalties are the NOTEARS trace-exponential \(\operatorname{tr}(e^{W\circ W})-d\), the DAGMA log-det barrier at \(s=1\), \(-\log\det(I-W\circ W)\), and the SMNC final-scale cycle term \(\frac1d\sum_v\operatorname{softplus}\big(U^{(K)}_{vv}/2^K\big)\) with \(K=\lceil\log_2 d\rceil\), in its hard-scan limit. The toy illustrates the length effect analyzed in paper Section&nbsp;3.2 and measured in Section&nbsp;4.1 (Figure&nbsp;2): how hard each penalty pushes a cycle toward breaking as the cycle gets longer. The step sizes are set live, by bisection, so that a single length&#8209;3 cycle breaks in exactly 100 gradient steps under each penalty; what differs is what happens to longer cycles under that <i>same</i> calibration.</p>
+
+    <div class="sim-controls">
+      <div class="grp">
+        <label>Toy</label>
+        <div class="seg" id="scenarioSeg">
+          <button class="active" data-scn="single">Single cycle</button>
+          <button data-scn="two">Two cycles</button>
+        </div>
+      </div>
+      <div class="grp" id="lenSingleGrp">
+        <label for="lenSingle">Length L</label>
+        <input type="range" id="lenSingle" min="3" max="120" value="3" step="1">
+        <span class="readout" id="lenSingleVal">3</span>
+      </div>
+      <div class="grp" id="lenTwoGrp" hidden>
+        <label>Short</label><span class="readout mono">L=3</span>
+        <label for="lenLong" style="margin-left:6px">Long L</label>
+        <input type="range" id="lenLong" min="6" max="120" value="14" step="1">
+        <span class="readout" id="lenLongVal">14</span>
+      </div>
+      <div class="grp">
+        <label for="speed">Speed</label>
+        <input type="range" id="speed" min="1" max="5" value="2" step="1">
+        <span class="readout" id="speedVal">2&times;</span>
+      </div>
+      <button class="iconbtn primary" id="playBtn">&#9654; Play</button>
+      <button class="iconbtn" id="resetBtn">&#8634; Reset</button>
+      <span class="step-readout">step <span id="stepReadout">0</span> / <span id="stepMax">570</span></span>
+    </div>
+
+    <div class="toy-tag">Page toy, computed live in your browser. These panels are not results from the paper.</div>
+    <div class="panels" id="panels"><!-- built by JS --></div>
+    <p class="disclaimer" id="twoNote" hidden>Two cycles: NOTEARS and DAGMA act on each cycle separately here (both penalties are additive over disjoint cycles). The SMNC term uses one graph-wide budget, as in the paper: \(d\) counts the nodes of both cycles (here \(d=\)&thinsp;<span id="twoD">17</span>), \(K=\lceil\log_2 d\rceil\), and each cycle enters the \(1/d\) average through its own diagonal entries. The long cycle has more nodes on it, so it receives the larger share and breaks first; the short cycle lags and, once the long cycle is long enough, does not break within the step budget. The paper&rsquo;s two-cycle probe (Section&nbsp;4.1; Appendix&nbsp;A.3, Table&nbsp;5; Appendix&nbsp;B) reports the same order for SMNC: the long cycle breaks first and the short one lags. That probe uses \(L_s=8\), \(d=64\) and a fidelity term, and compares log-det only, log-det + raw closure and log-det + SMNC (Appendix&nbsp;B adds SDCD), not NOTEARS or a full DAGMA run; its log-det-only arm leaves both cycles intact.</p>
+
+    <h3 style="margin-top:34px">Steps to break vs. cycle length (page toy, single cycle)</h3>
+    <p>With one cycle as the whole graph (\(d=L\)), the two walk-sum penalties stop breaking the cycle within 6000 steps once it is a few edges long (NOTEARS from \(L=6\), DAGMA from \(L=12\) in this toy), while the SMNC cycle term breaks every length up to 120. Its step count rises in stairs at each power of two, because here \(d=L\), so the budget \(2^K\) grows with the cycle.</p>
+    <div class="fig" style="padding:20px 18px 14px">
+      <div class="chart-legend" aria-hidden="true"><span style="color:var(--s-notears)"><i style="background:var(--s-notears)"></i>NOTEARS</span><span style="color:var(--s-dagma)"><i style="background:var(--s-dagma)"></i>DAGMA</span><span style="color:var(--s-ours)"><i style="background:var(--s-ours)"></i>SMNC cycle term</span></div>
+      <svg id="breakCurveSvg" viewBox="0 0 680 360" style="width:100%; height:auto; display:block" role="img" aria-label="Page toy: steps to break a single cycle versus its length for the NOTEARS, DAGMA and SMNC cycle penalties"></svg>
+      <figcaption id="breakCurveCaption"></figcaption>
+    </div>
+
+    <p class="disclaimer">Toy, not the full pipeline. The real method also fits data, bounds magnitudes separately, keeps DAGMA&rsquo;s log-det barrier on the weighted adjacency (the full objective, paper Eq.&nbsp;8, contains it), trains gate logits rather than gate values, uses the soft scan (\(\tau_c=0.1\)), and runs a DAGMA-style outer loop that lowers \(s\) stage by stage. The SMNC curves here are the closure-side cycle term alone. The single-cycle toy shares the setting of paper Figure&nbsp;2 (one cycle as the whole graph, \(d=L\)), but Figure&nbsp;2 is a gradient probe at a fixed graph with no optimization, and its bounded WG+SMNC curve includes the barrier. The paper&rsquo;s optimization probes (Section&nbsp;4.1; Appendix&nbsp;A.3, Figure&nbsp;3, Tables&nbsp;4&ndash;5) use a different setup: a fixed \(d\) (32 for one cycle, 64 for two), a fidelity term and the log-det barrier, trained gate logits, and log-det-only, raw-closure and SMNC arms rather than NOTEARS or a full DAGMA run. Their outcomes differ from this toy: at \(d=32\) and one equal weight, raw closure breaks the \(L=4\) and \(L=8\) cycles that SMNC does not break within 500 updates, and SMNC breaks the \(L=16, 24, 32\) cycles, in fewer updates as \(L\) grows. Isolating the penalty has one more consequence: with nothing else in the loss, every acyclic graph is a minimizer and nothing holds the remaining edges in place, so each run stops the moment its cycle breaks. That is a stopping time, the quantity the steps-to-break chart measures, not a claim that optimization has converged.</p>
+    <p class="widget-foot"><a href="./index.html" target="_top">Open the full interactive demo</a></p>
+</main>
+
+<script>
+/* cycle-breaking simulator (section 05 of ./index.html); engine and chart unchanged, the two mini demos of section 06 removed */
+(function(){
+"use strict";
+
+/* ---------- palette ---------- */
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+const COLORS = { notears:'var(--s-notears)', dagma:'var(--s-dagma)', ours:'var(--s-ours)' };
+const NAMES = { notears:'NOTEARS', dagma:'DAGMA', ours:'SMNC cycle term' };
+const FORMULA = { notears:'tr(e<sup>W∘W</sup>) − d', dagma:'−log det(I − W∘W), s = 1',
+  ours:'(1/d) Σ<sub>v</sub> softplus(U<sub>vv</sub>/2<sup>K</sup>), no barrier' };
+const METHODS = ['notears','dagma','ours'];
+
+/* ---------- toy math: bare cycles, no data term, no barrier ---------- */
+// Page toy, not the paper's probe. Each cycle is a vector w of edge weights (one entry per edge)
+// and q is the product of its weights. The three gradients are exact derivatives of the penalties below.
+const FACT = [1];
+for (let i=1;i<=170;i++) FACT.push(FACT[i-1]*i);
+function fact(n){ return n < FACT.length ? FACT[n] : Infinity; }
+
+const W0 = 0.999, W_WEAK = 0.649, W_MIN = 0.02, W_MAX = 1, BREAK_THRESH = 0.1;
+const L_REF = 3, TARGET_STEPS = 100;
+
+function clampW(x){ return x < W_MIN ? W_MIN : (x > W_MAX ? W_MAX : x); }
+function initWeights(L){
+  // every edge starts at 0.999 except one weaker edge at 0.649
+  const arr = new Array(L).fill(W0);
+  arr[L-1] = W_WEAK;
+  return arr;
+}
+function productAll(w){ let p=1; for (let i=0;i<w.length;i++) p*=w[i]; return p; }
+
+// NOTEARS: h(W) = tr(exp(W∘W)) - d. On one directed L-cycle, tr((W∘W)^p) = L q^(2p/L) when L divides p
+// and 0 otherwise, so h = sum_j L q^(2j)/(jL)!  (terms whose factorial exceeds double range are dropped).
+function gradNotears(w){
+  const L = w.length, q = productAll(w);
+  let dhdq = 0;
+  for (let j=1; j<=8; j++){
+    const f = fact(j*L);
+    if (!isFinite(f)) break;
+    dhdq += L*2*j*Math.pow(q, 2*j-1)/f;
+  }
+  return w.map(wi => dhdq * (q/wi)); // q/wi = product of every other edge
+}
+// DAGMA: h_s(W) = d log s - log det(sI - W∘W). At s = 1 on one L-cycle this is -log(1 - q^2).
+function gradDagma(w){
+  const q = productAll(w);
+  const dhdq = 2*q/Math.max(1 - q*q, 1e-12);
+  return w.map(wi => dhdq * (q/wi));
+}
+// SMNC linear cycle loss in the hard-scan limit: (1/d) sum_v softplus(U^(K)_vv / 2^K), K = ceil(log2 d),
+// d = total number of nodes. The L nodes of an isolated cycle share U^(K)_vv = sum_e log w_e, so one
+// cycle contributes (L/d) softplus(S) with S = sum_e log w_e / 2^K.
+// Single-cycle toy: d = L. Two-cycle toy: d = L_short + L_long (one graph-wide budget, as in the paper).
+function gradOurs(w, d){
+  const L = w.length;
+  const D = Math.pow(2, Math.ceil(Math.log2(d)));
+  const S = w.reduce((s,x)=>s+Math.log(x), 0) / D;
+  const sig = 1/(1+Math.exp(-S));
+  return w.map(wi => (L/d) * sig/(D*wi));
+}
+const GRAD = { notears: gradNotears, dagma: gradDagma, ours: gradOurs };
+
+function stepVec(w, gradFn, eta, d){
+  const g = gradFn(w, d);
+  return w.map((x,i) => clampW(x - eta*g[i]));
+}
+function stepsToBreak(eta, L, gradFn, maxSteps){
+  // single cycle as the whole graph (d = L)
+  let w = initWeights(L);
+  for (let t=0; t<maxSteps; t++){
+    w = stepVec(w, gradFn, eta, L);
+    if (Math.min(...w) <= BREAK_THRESH) return t+1;
+  }
+  return maxSteps+1;
+}
+// Step size per method, set live by bisection so that a single length-3 cycle breaks in exactly
+// TARGET_STEPS gradient steps. With nothing else in the loss, this is the same as choosing a penalty weight.
+function calibrateEta(gradFn){
+  let lo = -14, hi = 14;
+  for (let i=0;i<60;i++){
+    const mid = (lo+hi)/2;
+    const s = stepsToBreak(Math.pow(2, mid), L_REF, gradFn, TARGET_STEPS*4);
+    if (s > TARGET_STEPS) lo = mid; else hi = mid;
+  }
+  return Math.pow(2, hi);
+}
+const ETA = {};
+METHODS.forEach(m => ETA[m] = calibrateEta(GRAD[m]));
+
+/* ---------- SVG helpers ---------- */
+const SVGNS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs){
+  const el = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+function wToOpacity(w){
+  // weight IS the strength here (W_MAX=1): starts fully solid, fades continuously, gone near 0
+  return Math.min(1, Math.max(0, w));
+}
+function wToWidth(w){
+  const f = Math.min(1, Math.max(0, w));
+  return 0.6 + 4.8*f;
+}
+
+function buildCycleSVG(container, L, colorVar, size){
+  const r = size*0.36, cx = size/2, cy = size/2;
+  const svg = svgEl('svg', {viewBox:`0 0 ${size} ${size}`, width:size, height:size});
+  const pts = [];
+  for (let i=0;i<L;i++){
+    const a = -Math.PI/2 + i*2*Math.PI/L;
+    pts.push([cx + r*Math.cos(a), cy + r*Math.sin(a)]);
+  }
+  const edges = [];
+  for (let i=0;i<L;i++){
+    const [x1,y1] = pts[i], [x2,y2] = pts[(i+1)%L];
+    const dx = x2-x1, dy = y2-y1, len = Math.hypot(dx,dy) || 1;
+    const ux = dx/len, uy = dy/len;
+    const nr = size*0.028;
+    const sx = x1+ux*nr, sy = y1+uy*nr, ex = x2-ux*nr, ey = y2-uy*nr;
+    const line = svgEl('line', {x1:sx,y1:sy,x2:ex,y2:ey, stroke:colorVar, 'stroke-linecap':'round'});
+    svg.appendChild(line);
+    edges.push(line);
+  }
+  pts.forEach(([x,y]) => {
+    svg.appendChild(svgEl('circle', {cx:x, cy:y, r:size*0.034, fill:'var(--surface)', stroke:colorVar, 'stroke-width':1.3}));
+  });
+  container.appendChild(svg);
+  return { setW(wArr){
+    edges.forEach((e,i) => {
+      const wv = wArr[i];
+      e.setAttribute('stroke-opacity', wToOpacity(wv).toFixed(3));
+      e.setAttribute('stroke-width', wToWidth(wv).toFixed(2));
+    });
+  }};
+}
+
+function buildSpark(container, colorVar, dashed){
+  const W=180,H=64;
+  const svg = svgEl('svg', {viewBox:`0 0 ${W} ${H}`, class:'spark'});
+  svg.appendChild(svgEl('line', {x1:0,y1:H-1,x2:W,y2:H-1, class:'axis'}));
+  const ty = H - 1 - (BREAK_THRESH-W_MIN)/(W_MAX-W_MIN)*(H-6);
+  svg.appendChild(svgEl('line', {x1:0,y1:ty,x2:W,y2:ty, class:'thresh'}));
+  const poly = svgEl('polyline', {fill:'none', stroke:colorVar, 'stroke-width':1.8, points:''});
+  if (dashed) poly.setAttribute('stroke-dasharray','4 3');
+  svg.appendChild(poly);
+  container.appendChild(svg);
+  return { update(history, maxT){
+    const pts = history.map(([t,w]) => {
+      const x = (t/maxT)*W;
+      const y = H - 1 - Math.max(0,(w-W_MIN))/(W_MAX-W_MIN)*(H-6);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    poly.setAttribute('points', pts);
+  }};
+}
+
+/* ---------- scenario state ---------- */
+let scenario = 'single';
+let maxSteps = 570;
+let Lsingle = 3;
+let Llong = 14;
+const Lshort = 3;
+const SPEEDS = [1, 2, 4, 8, 16];
+const CHART_CAP = 6000;
+
+function totalNodes(){ return scenario === 'single' ? Lsingle : Lshort + Llong; }
+function computeMaxSteps(){
+  if (scenario !== 'single') return CHART_CAP;
+  // run long enough for every method that does break within the chart cap to break on screen
+  const need = METHODS.map(m => stepsToBreak(ETA[m], Lsingle, GRAD[m], CHART_CAP)).filter(s => s <= CHART_CAP);
+  return Math.min(CHART_CAP, Math.max(300 + 90*Lsingle, Math.max(0, ...need) + 30));
+}
+
+let running = false;
+let t = 0;
+let rafId = null;
+let accMs = 0;
+const MS_PER_STEP = 55;
+
+const state = {}; // state[method][compKey] = {w, history:[[t,w],...], ring, L, brokeAt}
+
+function components(){
+  return scenario === 'single' ? [{key:'main', L:Lsingle, dashed:false}]
+    : [{key:'short', L:Lshort, dashed:false}, {key:'long', L:Llong, dashed:true}];
+}
+
+function buildPanels(){
+  maxSteps = computeMaxSteps();
+  const panels = document.getElementById('panels');
+  panels.innerHTML = '';
+  const comps = components();
+  METHODS.forEach(m => {
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.innerHTML = `
+      <div class="ptitle">
+        <span class="pname" style="color:${COLORS[m]}">${NAMES[m]}</span>
+        <span class="pstatus" id="status-${m}">running</span>
+      </div>
+      <div class="psub">${FORMULA[m]}</div>
+      <div class="rings" id="rings-${m}"></div>
+      <div id="spark-${m}"></div>
+      <div class="wreadout" id="wread-${m}"></div>
+    `;
+    panels.appendChild(panel);
+    const ringHost = panel.querySelector(`#rings-${m}`);
+    const sparkHost = panel.querySelector(`#spark-${m}`);
+    state[m] = {};
+    comps.forEach(c => {
+      const box = document.createElement('div');
+      box.className = 'ring-box';
+      ringHost.appendChild(box);
+      const size = scenario === 'single' ? 232 : 168;
+      const ring = buildCycleSVG(box, c.L, COLORS[m], size);
+      const lab = document.createElement('div');
+      lab.className = 'lab';
+      lab.textContent = (c.key === 'short' ? 'short ' : c.key === 'long' ? 'long ' : '') + 'L=' + c.L;
+      box.appendChild(lab);
+      const w0arr = initWeights(c.L);
+      state[m][c.key] = { w: w0arr, history: [[0, Math.min(...w0arr)]], ring, L:c.L, brokeAt:null };
+    });
+    state[m]._spark = {};
+    comps.forEach(c => { state[m]._spark[c.key] = buildSpark(sparkHost, COLORS[m], c.dashed); });
+  });
+  const note = document.getElementById('twoNote');
+  if (note) note.hidden = scenario !== 'two';
+  const dv = document.getElementById('twoD');
+  if (dv) dv.textContent = String(totalNodes());
+  updateReadouts(true);
+  if (window.breakCurve) window.breakCurve.resetMarkers();
+}
+
+function updateReadouts(force){
+  document.getElementById('stepReadout').textContent = t;
+  document.getElementById('stepMax').textContent = maxSteps;
+  const comps = components();
+  METHODS.forEach(m => {
+    let brokenAll = true, anyBroken = false;
+    let parts = [];
+    comps.forEach(c => {
+      const s = state[m][c.key];
+      s.ring.setW(s.w);
+      state[m]._spark[c.key].update(s.history, maxSteps);
+      const minw = Math.min(...s.w);
+      const tag = c.key==='long' ? 'long ' : c.key==='short' ? 'short ' : '';
+      parts.push(tag + (s.brokeAt !== null ? 'broken at step ' + s.brokeAt : 'min w=' + minw.toFixed(2)));
+      if (s.brokeAt === null) brokenAll = false; else anyBroken = true;
+    });
+    document.getElementById('wread-'+m).textContent = parts.join('   ');
+    const st = document.getElementById('status-'+m);
+    if (brokenAll){ st.textContent = 'broken'; st.classList.add('broken'); st.style.background = COLORS[m]; st.style.color = 'var(--bg)'; }
+    else { st.textContent = t >= maxSteps ? (anyBroken ? 'partly broken' : 'not broken') : 'running'; st.classList.remove('broken'); st.style.background=''; st.style.color=''; }
+  });
+}
+
+function tickOnce(){
+  t += 1;
+  const d = totalNodes();
+  const comps = components();
+  METHODS.forEach(m => {
+    comps.forEach(c => {
+      const s = state[m][c.key];
+      // A broken cycle is frozen: there is no cycle left for the penalty to act on, and the
+      // toy has no data term that would hold its edges in place.
+      if (s.brokeAt === null){
+        s.w = stepVec(s.w, GRAD[m], ETA[m], d);
+        if (Math.min(...s.w) <= BREAK_THRESH) s.brokeAt = t;
+      }
+      s.history.push([t, Math.min(...s.w)]);
+    });
+  });
+  if (window.breakCurve) window.breakCurve.markProgress(t, comps);
+}
+
+function loop(ts){
+  if (!running) return;
+  if (!loop._last) loop._last = ts;
+  const dt = ts - loop._last; loop._last = ts;
+  accMs += dt * SPEEDS[Number(document.getElementById('speed').value) - 1];
+  let steps = 0;
+  while (accMs >= MS_PER_STEP && t < maxSteps && steps < 60){
+    tickOnce(); accMs -= MS_PER_STEP; steps++;
+  }
+  if (steps>0) updateReadouts();
+  if (t >= maxSteps){ running=false; document.getElementById('playBtn').innerHTML='&#9654; Play'; return; }
+  rafId = requestAnimationFrame(loop);
+}
+
+function resetSim(){
+  running = false; t = 0; accMs=0; loop._last = null;
+  document.getElementById('playBtn').innerHTML = '&#9654; Play';
+  if (rafId) cancelAnimationFrame(rafId);
+  buildPanels();
+}
+
+document.getElementById('playBtn').addEventListener('click', function(){
+  if (t >= maxSteps) resetSim();
+  running = !running;
+  this.innerHTML = running ? '&#10074;&#10074; Pause' : '&#9654; Play';
+  if (running){ loop._last = null; rafId = requestAnimationFrame(loop); }
+});
+document.getElementById('resetBtn').addEventListener('click', resetSim);
+
+document.getElementById('scenarioSeg').addEventListener('click', (e) => {
+  const btn = e.target.closest('button'); if (!btn) return;
+  [...e.currentTarget.children].forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  scenario = btn.dataset.scn;
+  document.getElementById('lenSingleGrp').hidden = scenario !== 'single';
+  document.getElementById('lenTwoGrp').hidden = scenario !== 'two';
+  resetSim();
+});
+document.getElementById('lenSingle').addEventListener('input', function(){
+  Lsingle = Number(this.value);
+  document.getElementById('lenSingleVal').textContent = Lsingle;
+  resetSim();
+});
+document.getElementById('lenLong').addEventListener('input', function(){
+  Llong = Number(this.value);
+  document.getElementById('lenLongVal').textContent = Llong;
+  resetSim();
+});
+document.getElementById('speed').addEventListener('input', function(){
+  document.getElementById('speedVal').textContent = SPEEDS[Number(this.value) - 1] + '×';
+});
+
+/* ---------- live "steps to break vs L" chart for the single-cycle toy (d = L), same engine as above ---------- */
+(function(){
+  const svg = document.getElementById('breakCurveSvg');
+  const caption = document.getElementById('breakCurveCaption');
+  if (!svg) return;
+  const W=680, H=360, ML=52, MR=18, MT=16, MB=40;
+  const plotW = W-ML-MR, plotH = H-MT-MB;
+  const L_LO=3, L_HI=120;
+  function xOf(L){ return ML + (L-L_LO)/(L_HI-L_LO)*plotW; }
+  function yOf(steps){
+    const s = Math.max(1, Math.min(steps, CHART_CAP));
+    const f = Math.log10(s)/Math.log10(CHART_CAP);
+    return MT + (1-f)*plotH;
+  }
+  // the curves do not depend on the controls, so compute them once
+  const curves = {};
+  METHODS.forEach(m => {
+    const pts = [];
+    for (let L=L_LO; L<=L_HI; L++) pts.push([L, stepsToBreak(ETA[m], L, GRAD[m], CHART_CAP)]);
+    curves[m] = pts;
+  });
+
+  const txt = (attrs, s) => { const e = svgEl('text', attrs); e.textContent = s; svg.appendChild(e); return e; };
+  svg.appendChild(svgEl('line', {x1:ML,y1:MT+plotH,x2:ML+plotW,y2:MT+plotH, stroke:'var(--border)'}));
+  svg.appendChild(svgEl('line', {x1:ML,y1:MT,x2:ML,y2:MT+plotH, stroke:'var(--border)'}));
+  [3,20,40,60,80,100,120].forEach(L => txt({x:xOf(L), y:MT+plotH+18, 'text-anchor':'middle', 'font-family':'var(--mono)', 'font-size':'11', fill:'var(--text-3)'}, L));
+  txt({x:ML+plotW/2, y:H-6, 'text-anchor':'middle', 'font-family':'var(--mono)', 'font-size':'11', fill:'var(--text-2)'}, 'cycle length L (one cycle, d = L)');
+  [1,10,100,1000,CHART_CAP].forEach(v => {
+    const y = yOf(v);
+    svg.appendChild(svgEl('line', {x1:ML,y1:y,x2:ML+plotW,y2:y, stroke:'var(--border)', 'stroke-dasharray':'2 3'}));
+    txt({x:ML-8, y:y+3, 'text-anchor':'end', 'font-family':'var(--mono)', 'font-size':'10', fill:'var(--text-3)'}, v);
+  });
+  txt({x:14, y:MT+plotH/2, 'text-anchor':'middle', 'font-family':'var(--mono)', 'font-size':'11', fill:'var(--text-2)', transform:`rotate(-90 14 ${MT+plotH/2})`}, 'steps to break (log)');
+
+  METHODS.forEach((m, mi) => {
+    const pts = curves[m];
+    svg.appendChild(svgEl('polyline', {fill:'none', stroke:COLORS[m], 'stroke-width':2.4,
+      points: pts.map(([L,s]) => `${xOf(L).toFixed(1)},${yOf(s).toFixed(1)}`).join(' ')}));
+    pts.forEach(([L,s]) => {
+      const censored = s > CHART_CAP;
+      svg.appendChild(svgEl('circle', {cx:xOf(L), cy:yOf(s), r: censored?3.4:2.2, fill: censored?'var(--surface)':COLORS[m], stroke:COLORS[m], 'stroke-width': censored?1.6:0}));
+    });
+    // legend (bottom right, inside the plot)
+    const ly = MT + plotH - 62 + mi*18, lx = ML + plotW - 190;
+    svg.appendChild(svgEl('line', {x1:lx, y1:ly, x2:lx+22, y2:ly, stroke:COLORS[m], 'stroke-width':2.6}));
+    txt({x:lx+30, y:ly+4, 'font-family':'var(--mono)', 'font-size':'11', 'font-weight':'600', fill:COLORS[m]}, NAMES[m]);
+  });
+
+  let markers = {};
+  function resetMarkers(){
+    METHODS.forEach(m => { const mk = markers[m] || {}; Object.values(mk).forEach(dot => dot.remove()); });
+    markers = {};
+  }
+  function markProgress(t, comps){
+    if (scenario !== 'single') return; // the curves are for one cycle with d = L only
+    comps.forEach(c => {
+      METHODS.forEach(m => {
+        markers[m] = markers[m] || {};
+        let dot = markers[m][c.key];
+        if (!dot){
+          dot = svgEl('circle', {r:4, fill:COLORS[m], stroke:'var(--surface)', 'stroke-width':1});
+          svg.appendChild(dot);
+          markers[m][c.key] = dot;
+        }
+        const s = state[m][c.key];
+        dot.setAttribute('cx', xOf(s.L));
+        dot.setAttribute('cy', yOf(Math.min(t, CHART_CAP)));
+        dot.setAttribute('opacity', s.brokeAt !== null ? '0' : '1');
+      });
+    });
+  }
+  caption.innerHTML = '<b>Page toy, not a paper figure.</b> Steps to break a single cycle that is the whole graph ( d = L ), computed in your browser by the same engine as the panels above. <b>Open circles</b> mark lengths at which a penalty did not break the cycle within ' + CHART_CAP + ' gradient steps. In single-cycle mode, the larger dots at the selected L track the run playing above.';
+  window.breakCurve = { markProgress, resetMarkers };
+})();
+
+buildPanels();
+})();
+</script>
+<script>
+(function(){
+  // Reports the content height to the embedding page, which sizes this iframe to it
+  // (message {type:'smnc-widget-resize', height}). Same pattern as /demo/flow-mismatching/,
+  // except the height is measured on <body>: documentElement.scrollHeight is never smaller
+  // than the iframe's current height, so with it the frame could grow but never shrink.
+  function reportHeight(){
+    try {
+      var b = document.body;
+      var h = Math.ceil(Math.max(b.scrollHeight, b.getBoundingClientRect().height));
+      if (window.parent && window.parent !== window){
+        window.parent.postMessage({ type: 'smnc-widget-resize', height: h }, '*');
+      }
+    } catch (e) {}
+  }
+  window.smncReportHeight = reportHeight;
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
+  window.addEventListener('load', reportHeight);
+  window.addEventListener('resize', reportHeight);
+  setTimeout(reportHeight, 50);
+  setTimeout(reportHeight, 500);
+  setTimeout(reportHeight, 1500);
+})();
+</script>
+</body>
+</html>

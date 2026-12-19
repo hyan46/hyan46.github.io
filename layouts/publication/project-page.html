@@ -11,6 +11,7 @@
 
   {{/* Standalone layout: Wowchemy math head partials are not included; load KaTeX here. */}}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  {{ if .Params.url_arxiv }}<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">{{ end }}
 
   <style>
     body { font-family: 'Noto Sans', sans-serif; background-color: #ffffff; color: #4a4a4a; }
@@ -57,6 +58,14 @@
               </span>
               {{ end }}
 
+              {{ if .Params.url_arxiv }}
+              <span class="link-block">
+                <a href="{{ .Params.url_arxiv }}" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                </a>
+              </span>
+              {{ end }}
+
               {{ if .Params.url_code }}
               <span class="link-block">
                 <a href="{{ .Params.url_code }}" class="button is-normal is-rounded is-dark">
@@ -68,7 +77,15 @@
               {{ if .Params.url_poster }}
               <span class="link-block">
                 <a href="{{ .Params.url_poster }}" class="button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="fas fa-image"></i></span><span>CVPR Poster</span>
+                  <span class="icon"><i class="fas fa-image"></i></span><span>{{ .Params.poster_label | default "CVPR Poster" }}</span>
+                </a>
+              </span>
+              {{ end }}
+
+              {{ if .Params.url_demo }}
+              <span class="link-block">
+                <a href="{{ .Params.url_demo }}" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-play-circle"></i></span><span>{{ .Params.demo_label | default "Interactive demo" }}</span>
                 </a>
               </span>
               {{ end }}
