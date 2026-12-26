@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowCritics Comparison</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle day and night mode"><span class="tt-icon" aria-hidden="true"></span><span class="tt-label"></span></button>
+<style>
+.theme-toggle{position:fixed;top:calc(10px + env(safe-area-inset-top, 0px));right:12px;z-index:50;display:inline-flex;align-items:center;gap:6px;
+  font:500 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer;
+  background:Canvas;color:CanvasText;border:1px solid color-mix(in srgb, CanvasText 25%, transparent);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.theme-toggle:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+.theme-toggle .tt-icon{font-size:15px}
+</style>
+<script>
+(function(){
+  // Day/night toggle: sets data-theme on <html> (the page's palettes key off it), remembered per browser.
+  var KEY = 'flowcritics-theme', root = document.documentElement, btn = document.getElementById('theme-toggle');
+  function current(){ var t = root.getAttribute('data-theme'); if (t === 'light' || t === 'dark') return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  function label(){ var t = current(); btn.querySelector('.tt-icon').textContent = t === 'dark' ? '☾' : '☀';
+    btn.querySelector('.tt-label').textContent = t === 'dark' ? 'Night' : 'Day';
+    btn.setAttribute('aria-label', 'Switch to ' + (t === 'dark' ? 'day' : 'night') + ' mode'); }
+  try { var saved = localStorage.getItem(KEY); if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved); } catch (e) {}
+  btn.addEventListener('click', function(){ var next = current() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {} label(); });
+  if (window.matchMedia) { var mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', label); }
+  label();
+})();
+</script>
+
+<div class="wrap">
+<header>
+  <h1>FlowCritics Comparison</h1>
+  <p class="lede">Drag the slider or press Play to step through training checkpoints. Each panel shows the whole learned flow at that checkpoint: the velocity field v(z, t) as color, 40 paths from noise at t = 0 to returns at t = 1, and the endpoint histogram against the exact law. The paths start from the same noise at every checkpoint, so when a path moves, the field changed. Between checkpoints the view follows a smooth curve through the saved checkpoints, and playback spends time where the flow is changing.</p>
+</header>
+
+<div class="bar" role="group" aria-label="Controls">
+  <div><div class="lab">Environment</div><div class="seg" id="envs"></div></div>
+  <div id="statewrap" hidden><div class="lab">State</div><div class="seg" id="states"></div></div>
+  <button class="play" id="play" type="button">Play</button>
+  <div class="speed"><label class="lab" for="speed">Speed</label><input type="range" id="speed" min="0" max="8" step="1" value="3" aria-label="Playback speed"><span class="stepout" id="speedout">1×</span></div>
+  <div class="slide"><input type="range" id="ck" min="0" max="28" step="0.01" value="28" aria-label="Training checkpoint"><span class="stepout" id="stepout"></span></div>
+</div>
+
+<div class="panels" id="panels"></div>
+
+<div class="strip">
+  <div class="lab" style="margin-bottom:4px">W₁ to the exact law vs training step (log scales; marker = current checkpoint)</div>
+  <canvas id="w1c" data-h="130"></canvas>
+</div>
+
+<div class="legend">
+  <span><i class="sw" style="background:linear-gradient(90deg,var(--neg),var(--panel),var(--pos))"></i>velocity v(z, t): negative · 0 · positive, same scale at every checkpoint</span>
+  <span><i class="sw" style="background:transparent;border:1.5px solid var(--refline)"></i>exact law (histogram outline)</span>
+</div>
+
+<p class="note">One retrain per method (seed 0) with the paper's trainer and config, saving about 180 checkpoints (every 10 steps to 500, then log-spaced to 50,000). W₁ is the 2,000-draw histogram readout (Euler, 50 steps), so it differs from the paper's multi-seed table. Each final W₁ lies within the paper's per-seed range. Provenance: notes/flow_animations_20261017/data_epochs_dense.</p>
+</div>
+<script src="data/bernoulli.js"></script>
+<script src="data/solitaire.js"></script>
+<script src="data/discrete_mc.js"></script>
+<script src="data/ogbench_maze.js"></script>
+<script src="animation.js"></script>
+</body>
+</html>
