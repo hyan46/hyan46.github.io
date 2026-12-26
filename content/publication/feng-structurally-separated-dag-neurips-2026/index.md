@@ -29,6 +29,8 @@ Methods such as NOTEARS and DAGMA enforce acyclicity with a **single scalar** fu
 
 Accepted to **NeurIPS 2026** (33 pages, 7 figures).
 
+{{< figure src="figures/smnc_overview.png" alt="SMNC overview: motivation from path existence, the five-step computation pipeline (structural gates, log-gate mapping, dyadic closure in log domain, scale normalization, cycle supervision), the exponentiated view, and integration with the DAGMA-style objective." caption="<span class=\"figure-number\">Figure 1: </span>**SMNC overview.** (A) Ordinary matrix powers count walks, while acyclicity needs path existence. (B) The SMNC pipeline on a four-node cycle: structural gates, log-gate mapping, dyadic closure in log domain, scale normalization, and diagonal cycle supervision. (C) The equivalent exponentiated view. (D) How the closure branch shares the gates with the data-fit and log-det branch." width="100%" >}}
+
 ---
 
 ## Methodology {#methodology}
@@ -83,6 +85,12 @@ These are local, score-level statements; they do not by themselves guarantee con
 ## Results {#results}
 
 On cue-free synthetic Gaussian benchmarks (Erdős–Rényi graphs, $d$ up to 100, $n=10{,}000$, five datasets per setting), compared against DAGMA, NOTEARS, GOLEM, COSMO and SDCD, SMNC improves over DAGMA on denser graphs and is close to it on sparse ones. See the paper for the full tables, the Sachs protein-signaling experiment, and the stated limitations.
+
+{{< figure src="figures/benchmarks_er7.png" alt="Directed edgewise SHD versus number of nodes on ER7 graphs for linear (left) and nonlinear (right) SEMs." caption="<span class=\"figure-number\">Figure 2: </span>**Cue-free dense-regime benchmarks (ER7).** Directed edgewise SHD under RAW evaluation across graph sizes for linear (left) and nonlinear (right) SEMs, mean and standard deviation over 5 datasets." width="100%" >}}
+
+{{< figure src="figures/long_cycle_sensitivity.png" alt="Total structural sensitivity versus cycle length for DAGMA, NOTEARS, SMNC and its WG implementation." caption="<span class=\"figure-number\">Figure 3: </span>**Total sensitivity on symmetric long cycles.** DAGMA and NOTEARS lose sensitivity quickly as cycles get longer, while SMNC stays much flatter, as the scale-normalized analysis predicts." width="80%" >}}
+
+{{< figure src="figures/vector_field_probe.png" alt="Two-edge local vector-field probe: DAGMA barrier field (left) versus structural-gate route induced field (right)." caption="<span class=\"figure-number\">Figure 4: </span>**Two-edge local vector-field probe.** Direct DAGMA barrier descent (left) compared with the displacement induced by the structural-gate route (right), with the magnitudes held fixed. Arrows are normalized; colors show the log step size." width="100%" >}}
 
 ---
 
