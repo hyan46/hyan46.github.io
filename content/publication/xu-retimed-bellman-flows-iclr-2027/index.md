@@ -211,22 +211,13 @@ marginal field the critic already learns.
 
 ## Theory {#theory}
 
-{{< rawhtml >}}
-<p>Training a flow critic repeats one step: generate returns from the current velocity field, apply the Bellman backup $r+\tilde\gamma X'$, and fit a new field to the result. Call this step the Bellman velocity operator $\mathcal C^\pi$. The results below say when a method's training target actually computes $\mathcal C^\pi$.</p>
-<div class="rebf-thm" style="border-left:4px solid #0a66c2;padding:10px 16px;margin:16px 0;border-radius:4px;background:rgba(10,102,194,0.06)">
-<p style="margin:0"><strong>Theorem 5.2</strong> <em>(Retiming is the only correct query).</em> Reading the successor at the retimed point $\xi=(X_t-tR)/\alpha(t)$ and time $\tau(t)$ makes one backup act exactly like the Bellman map $x\mapsto r+\tilde\gamma x$. No other affine choice does, and a same-time query works only when $\tilde\gamma=1$.</p>
-</div>
-<div class="rebf-thm" style="border-left:4px solid #0a66c2;padding:10px 16px;margin:16px 0;border-radius:4px;background:rgba(10,102,194,0.06)">
-<p style="margin:0"><strong>Theorem 5.3</strong> <em>(The target is unbiased).</em> With a matched teacher, the correction term has zero conditional mean, so the target is unbiased for every correction weight $\kappa$. With fresh generation noise, the critic is its own matched teacher, so training iterates $\mathcal C^\pi$.</p>
-</div>
-<div class="rebf-thm" style="border-left:4px solid #0a66c2;padding:10px 16px;margin:16px 0;border-radius:4px;background:rgba(10,102,194,0.06)">
-<p style="margin:0"><strong>Proposition 5.4</strong> <em>(Fixed point and contraction).</em> $\mathcal C^\pi$ has a unique fixed point, the field of the true return law, and the generated return laws contract toward it in $W_p$ at rate at most $\gamma$.</p>
-</div>
-<div class="rebf-thm" style="border-left:4px solid #0a66c2;padding:10px 16px;margin:16px 0;border-radius:4px;background:rgba(10,102,194,0.06)">
-<p style="margin:0"><strong>Theorem 5.6</strong> <em>(Small per-step bias, large final error).</em> On a one-state Gaussian self-loop, ReBF stays exact. Same-time updates converge to a law whose variance is $(1+\tilde\gamma)$ times too large, an error of about $0.33$ standard deviations as $\tilde\gamma\to1$, even though each single update's error goes to zero.</p>
-</div>
-<p style="font-size:15px">Simplified statements; the exact assumptions and full theorems are in Section 5 and the appendix of the paper.</p>
-{{< /rawhtml >}}
+**Main result.** Reading the teacher at the retimed point $\xi_t=(X_t-tR)/\alpha(t)$ and time $\tau(t)$ is the only affine query that makes one backup act exactly like the Bellman map $x\mapsto r+\tilde\gamma x$. A same-time query does this only when $\tilde\gamma=1$.
+
+- **Unbiased target.** With a coupling-matched teacher, the correction term has zero conditional mean, so the target is unbiased for every correction weight $\kappa$.
+- **Right fixed point.** With fresh generation noise and the critic as its own teacher, the population target is the Bellman velocity operator $\mathcal C^\pi$ on canonical fields. $\mathcal C^\pi$ has a unique fixed point, the field of the true return law, and contracts in $W_p$ at rate at most $\gamma$.
+- **Small offsets add up (Figure 2).** On a one-state Gaussian self-loop, same-time updates converge to a law whose variance is $(1+\tilde\gamma)$ times too large, about $0.33$ standard deviations off as $\tilde\gamma\to1$, even though each single update's error goes to zero. ReBF stays exact.
+
+Full statements, assumptions and proofs are in Section 5 and the appendix of the [paper](https://arxiv.org/abs/2609.32828).
 
 {{< figure src="figures/clock_offset_bias.png" alt="Exact Gaussian self-loop: one-backup error, fixed-point error, and their ratio" caption=`<span class="figure-number">Figure 2: </span>**A small clock offset still gives a large fixed-point error.** Exact Gaussian self-loop for $\tilde\gamma\in[0.5,0.999]$. (a) One-backup errors of the biased arms shrink as $\tilde\gamma\to1$. (b) Their fixed-point errors approach nonzero values. (c) The ratio grows with the effective horizon $1/(1-\tilde\gamma)$. ReBF recovers the exact fixed point at every $\tilde\gamma$.` width="95%" >}}
 
