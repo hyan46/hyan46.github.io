@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMNC closure explorer (toy illustration)</title>
+<meta name="description" content="Embeddable closure explorer from the SMNC closure lab: a hand-made six-node estimate, its adjacency and its reachability matrix. A toy illustration, not output of the paper's runs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script>
+function smncRenderMath(){
+  if (typeof renderMathInElement === 'function'){
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false}
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+      throwOnError: false
+    });
+    // keep trailing punctuation on the same line as the formula before it
+    document.querySelectorAll('.katex').forEach(function(k){
+      // auto-render wraps each formula in its own <span>; the punctuation follows that wrapper
+      if (k.parentNode && k.parentNode.tagName === 'SPAN' && k.parentNode.childNodes.length === 1) k = k.parentNode;
+      var n = k.nextSibling, p = k.previousSibling;
+      var m = (n && n.nodeType === 3) ? /^[.,;:)]+/.exec(n.nodeValue) : null;
+      var o = (p && p.nodeType === 3) ? /\($/.exec(p.nodeValue) : null;
+      if (!m && !o) return;
+      var w = document.createElement('span');
+      w.style.whiteSpace = 'nowrap';
+      k.parentNode.insertBefore(w, k);
+      if (o){ w.appendChild(document.createTextNode('(')); p.nodeValue = p.nodeValue.slice(0, -1); }
+      w.appendChild(k);
+      if (m){ w.appendChild(document.createTextNode(m[0])); n.nodeValue = n.nodeValue.slice(m[0].length); }
+    });
+  }
+  if (typeof window.smncReportHeight === 'function') window.smncReportHeight();
+}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="smncRenderMath()"></script>
+<style>
+/* Widget build of the closure explorer (section 01 of ./index.html). Light theme only, to match the host page. */
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface-2:#eceeea; --border:#d9dcd5;
+  --text:#15181a; --text-2:#52584f; --text-3:#787e72;
+  --accent:#4a3aa7; --accent-ink:#ffffff;
+  --s-ours:#1baf7a;
+  --bad:#c4313b; --cyc:#c98a14;
+  --radius:10px;
+  --serif:'Newsreader', Georgia, serif;
+  --sans:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{background:#ffffff}
+body{margin:0; background:#ffffff; color:var(--text); font-family:var(--sans); line-height:1.55}
+.wrap{max-width:1040px; margin:0 auto; padding:18px 20px 14px}
+h3{font-family:var(--serif); font-weight:600; text-wrap:balance; color:var(--text); font-size:1.05rem; margin:0 0 4px}
+p{margin:0 0 .9em; color:var(--text-2); max-width:68ch}
+a{color:var(--accent)}
+code, .mono{font-family:var(--mono)}
+[hidden]{display:none!important}
+
+/* controls */
+.sim-controls{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin:18px 0 20px}
+.sim-controls .grp{display:flex; align-items:center; gap:8px; font-size:.82rem; color:var(--text-2)}
+.sim-controls label{font-family:var(--mono); font-size:.72rem; color:var(--text-3); text-transform:uppercase; letter-spacing:.04em}
+.seg{display:flex; border:1px solid var(--border); border-radius:8px; overflow:hidden}
+.seg button{font:inherit; font-size:.8rem; padding:6px 12px; border:none; background:var(--surface); color:var(--text-2); cursor:pointer}
+.seg button.active{background:var(--accent); color:var(--accent-ink)}
+.grp input[type=checkbox]{accent-color:var(--accent)}
+/* narrow widths: let the cue buttons wrap instead of overflowing the frame */
+@media (max-width:560px){
+  .sim-controls div.grp{flex-wrap:wrap}
+  .seg{flex-wrap:wrap}
+  .seg button{flex:1 1 auto; border-bottom:1px solid var(--border)}
+}
+
+/* explorer */
+.cx{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr); gap:14px; margin-top:14px}
+@media (max-width:920px){.cx{grid-template-columns:1fr} #cxGraph{max-width:520px; margin:0 auto}}
+/* mid widths: graph on top, the two matrices side by side */
+@media (min-width:600px) and (max-width:920px){.cx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .cx > .cx-card:first-child{grid-column:1 / -1}}
+.cx-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; min-width:0}
+.cx-card h3{font-family:var(--mono); font-size:.78rem; font-weight:600; letter-spacing:.02em; margin-bottom:8px}
+.cx-status{font-size:.84rem; color:var(--text-2); margin-top:10px; line-height:1.5}
+.cx-status b{color:var(--text)}
+.cx-status .ok{color:var(--s-ours); font-weight:600}
+.cx-status .no{color:var(--bad); font-weight:600}
+.cx-status .nil{color:var(--text-3); font-weight:600}
+.cx-legend{display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.74rem; color:var(--text-3); margin-top:10px}
+.sw{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-2px; margin-right:5px}
+.sw-dash{border:1.5px dashed var(--text-3); background:transparent}
+.sw-target{border:2px solid var(--accent); background:transparent}
+.sw-forbid{border:2px dashed var(--accent); background:transparent}
+
+.disclaimer{font-size:.78rem; color:var(--text-3); border-left:2px solid var(--border); padding-left:12px; margin-top:10px}
+.widget-foot{margin:14px 0 0; font-size:.8rem}
+.widget-foot a{font-family:var(--mono); font-size:.78rem; text-decoration:none; border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<main class="wrap" id="closure">
+    <p>The explorer below shows a hand-made intermediate estimate of a six-node graph (an illustration, not output of the paper's runs). Pick a cue and compare what each channel can act on. The edge channel is what an edge-level method such as DAGMA or NOTEARS can use: it forbids the one reverse edge \(j\to i\) (or, read as a direct-edge label, adds \(i\to j\)). The closure channel puts a target on the forward entry \(R_{ij}\) and, optionally, on the reverse entry \(R_{ji}\).</p>
+
+    <div class="sim-controls" style="margin-bottom:0">
+      <div class="grp">
+        <label>Cue</label>
+        <div class="seg" id="cueSeg">
+          <button class="active" data-cue="none">none: cycles</button>
+          <button data-cue="CD">C &#8605; D &middot; 1 hop</button>
+          <button data-cue="BD">B &#8605; D &middot; 2 hops</button>
+          <button data-cue="AD">A &#8605; D &middot; 3 hops</button>
+        </div>
+      </div>
+      <label class="grp" style="cursor:pointer"><input type="checkbox" id="overshootToggle"> <span style="font-size:.8rem">read the cue as a direct-edge label</span></label>
+    </div>
+
+    <div class="cx">
+      <div class="cx-card">
+        <h3>Current estimate</h3>
+        <svg id="cxGraph" viewBox="0 0 346 228" style="width:100%;height:auto;display:block" role="img" aria-label="Six-node graph estimate with correct, wrong and missing edges"></svg>
+        <div class="cx-legend">
+          <span><span class="sw" style="background:var(--text-2)"></span>correct edge</span>
+          <span><span class="sw" style="background:var(--bad)"></span>wrong edge</span>
+          <span><span class="sw sw-dash"></span>true edge the estimate misses</span>
+        </div>
+      </div>
+      <div class="cx-card">
+        <h3>Edge channel &middot; adjacency</h3>
+        <svg id="cxEdge" viewBox="0 0 208 208" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="Adjacency matrix with the excluded reverse entry"></svg>
+        <div class="cx-status" id="cxEdgeStatus"></div>
+      </div>
+      <div class="cx-card">
+        <h3>Closure channel &middot; reachability \(R\)</h3>
+        <svg id="cxClos" viewBox="0 0 208 208" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto" role="img" aria-label="Reachability matrix with cue targets and cycle diagonal"></svg>
+        <div class="cx-status" id="cxClosStatus"></div>
+      </div>
+    </div>
+    <div class="cx-legend" style="margin-top:12px">
+      <span><span class="sw" style="background:var(--surface-2);border:1px solid var(--border)"></span>0</span>
+      <span><span class="sw" style="background:var(--text-2)"></span>1 (edge or path present)</span>
+      <span><span class="sw" style="background:var(--bad)"></span>wrong edge (adjacency)</span>
+      <span><span class="sw" style="background:var(--cyc)"></span>diagonal 1: node on a cycle</span>
+      <span><span class="sw sw-target"></span>cue target (the digit inside is its target value)</span>
+      <span><span class="sw sw-forbid"></span>excluded entry</span>
+    </div>
+    <p class="disclaimer">Toy illustration. The reachability matrix here is the exact 0/1 closure of the drawn estimate; SMNC trains a soft version of it, computed from the structural gates, and its cue losses push the gates on the offending routes rather than deleting edges outright.</p>
+    <p class="widget-foot"><a href="./index.html" target="_top">Open the full interactive demo</a></p>
+</main>
+
+<script>
+/* ================= closure explorer (section 01 of ./index.html, unchanged) ================= */
+(function(){
+  "use strict";
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, style){
+    const e = document.createElementNS(NS, tag);
+    for (const k in (attrs||{})) e.setAttribute(k, attrs[k]);
+    if (style) e.setAttribute('style', style);
+    return e;
+  }
+  const N = ['A','B','C','D','E','F'];
+  const ix = {}; N.forEach((n,i) => ix[n] = i);
+  const POS = {A:[40,112], B:[124,42], C:[236,42], D:[306,120], E:[124,192], F:[200,120]};
+  const TRUE_E = [['A','B'],['B','C'],['C','D'],['A','E'],['B','F']];
+  const EST_E  = [['A','B'],['B','C'],['A','E'],['B','F'],['D','C'],['D','F'],['F','B']];
+  const has = (list,a,b) => list.some(([x,y]) => x===a && y===b);
+  const BEND = {'B>F':18, 'F>B':18, 'D>C':16, 'C>D':16};
+  const CUES = {
+    none: null,
+    CD: {i:'C', j:'D', hops:1},
+    BD: {i:'B', j:'D', hops:2},
+    AD: {i:'A', j:'D', hops:3}
+  };
+
+  function reach(edges){
+    const R = N.map(() => N.map(() => false));
+    N.forEach((s, si) => {
+      const seen = new Set(); const q = [s];
+      while (q.length){
+        const u = q.shift();
+        edges.forEach(([x,y]) => { if (x===u && !seen.has(y)){ seen.add(y); q.push(y); } });
+      }
+      seen.forEach(t => { R[si][ix[t]] = true; });
+    });
+    return R;
+  }
+  function route(edges, s, t){
+    const prev = {}; const q = [s]; const seen = new Set([s]);
+    while (q.length){
+      const u = q.shift();
+      for (const [x,y] of edges){
+        if (x===u && !seen.has(y)){
+          seen.add(y); prev[y] = u;
+          if (y === t){ const p = []; let v = t; while (v !== s){ p.unshift([prev[v], v]); v = prev[v]; } return p; }
+          q.push(y);
+        }
+      }
+    }
+    return null;
+  }
+  const R = reach(EST_E);
+  const onCycle = N.filter((n,i) => R[i][i]);
+
+  const gSvg = document.getElementById('cxGraph');
+  const eSvg = document.getElementById('cxEdge');
+  const cSvg = document.getElementById('cxClos');
+  if (!gSvg) return;
+
+  function defs(svg){
+    const d = el('defs');
+    [['ink','var(--text-2)'],['bad','var(--bad)'],['faint','var(--text-3)'],['acc','var(--accent)']].forEach(([id,col]) => {
+      const m = el('marker', {id:'cxA-'+id, viewBox:'0 0 10 10', refX:'9', refY:'5', markerWidth:'7', markerHeight:'7', orient:'auto-start-reverse'});
+      m.appendChild(el('path', {d:'M0,0 L10,5 L0,10 z'}, 'fill:'+col));
+      d.appendChild(m);
+    });
+    svg.appendChild(d);
+  }
+  function edgePath(a, b, bend){
+    const [x1,y1] = POS[a], [x2,y2] = POS[b];
+    const dx = x2-x1, dy = y2-y1, len = Math.hypot(dx,dy);
+    const ux = dx/len, uy = dy/len, px = -uy, py = ux;
+    const r = 17;
+    const sx = x1+ux*r, sy = y1+uy*r, ex = x2-ux*(r+2), ey = y2-uy*(r+2);
+    const mx = (sx+ex)/2 + px*bend, my = (sy+ey)/2 + py*bend;
+    return {d:`M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`, mx:(sx+2*mx+ex)/4, my:(sy+2*my+ey)/4};
+  }
+
+  function drawGraph(cue, overshoot){
+    while (gSvg.firstChild) gSvg.removeChild(gSvg.firstChild);
+    defs(gSvg);
+    const routeEdges = new Set();
+    if (cue){
+      const rr = route(EST_E, cue.j, cue.i);
+      if (rr) rr.forEach(([a,b]) => routeEdges.add(a+'>'+b));
+    }
+    // missing true edges (dashed, faint)
+    TRUE_E.forEach(([a,b]) => {
+      if (has(EST_E,a,b)) return;
+      const p = edgePath(a, b, BEND[a+'>'+b] || 0);
+      gSvg.appendChild(el('path', {d:p.d, fill:'none', 'marker-end':'url(#cxA-faint)'}, 'stroke:var(--text-3);stroke-width:1.6;stroke-dasharray:4 4'));
+    });
+    EST_E.forEach(([a,b]) => {
+      const ok = has(TRUE_E,a,b);
+      const key = a+'>'+b;
+      const p = edgePath(a, b, BEND[key] || 0);
+      if (routeEdges.has(key)){
+        gSvg.appendChild(el('path', {d:p.d, fill:'none'}, 'stroke:var(--accent);stroke-width:7;stroke-opacity:.22;stroke-linecap:round'));
+      }
+      gSvg.appendChild(el('path', {d:p.d, fill:'none', 'marker-end':'url(#cxA-'+(ok?'ink':'bad')+')'},
+        'stroke:'+(ok?'var(--text-2)':'var(--bad)')+';stroke-width:2'));
+      if (cue && a===cue.j && b===cue.i){
+        // the excluded reverse edge is present: mark it removed
+        const t = el('text', {x:p.mx, y:p.my+5, 'text-anchor':'middle'}, 'font:700 17px var(--mono);fill:var(--accent)');
+        t.textContent = '×'; gSvg.appendChild(t);
+      }
+    });
+    if (cue && overshoot){
+      const isTrueEdge = has(TRUE_E, cue.i, cue.j);
+      const bend = cue.i==='A' && cue.j==='D' ? 80 : (cue.i==='B' && cue.j==='D' ? -34 : (BEND[cue.i+'>'+cue.j] || 0));
+      const p = edgePath(cue.i, cue.j, bend);
+      gSvg.appendChild(el('path', {d:p.d, fill:'none', 'marker-end':'url(#cxA-'+(isTrueEdge?'acc':'bad')+')'},
+        'stroke:'+(isTrueEdge?'var(--accent)':'var(--bad)')+';stroke-width:2.2;stroke-dasharray:6 4'));
+      const t = el('text', {x:4, y:12}, 'font:600 9.5px var(--mono);fill:'+(isTrueEdge?'var(--accent)':'var(--bad)'));
+      t.textContent = 'dashed ' + cue.i + '\u2192' + cue.j + ' = cue as edge label: ' + (isTrueEdge ? 'a true edge here' : 'false shortcut');
+      gSvg.appendChild(t);
+    }
+    N.forEach(n => {
+      const [x,y] = POS[n];
+      const cyc = !cue && onCycle.includes(n);
+      const hot = cue && (n===cue.i || n===cue.j);
+      gSvg.appendChild(el('circle', {cx:x, cy:y, r:15},
+        'fill:'+(cyc?'var(--cyc)':'var(--surface)')+';stroke:'+(hot?'var(--accent)':(cyc?'var(--cyc)':'var(--text-2)'))+';stroke-width:'+(hot?3:1.4)));
+      const t = el('text', {x:x, y:y+4.5, 'text-anchor':'middle'}, 'font:600 13px var(--mono);fill:'+(cyc?'var(--bg)':'var(--text)'));
+      t.textContent = n; gSvg.appendChild(t);
+    });
+    if (cue){
+      const t = el('text', {x:8, y:220}, 'font:600 11px var(--mono);fill:var(--accent)');
+      t.textContent = 'cue: ' + cue.i + ' ↝ ' + cue.j + '  (true shortest path: ' + cue.hops + (cue.hops===1?' hop)':' hops)');
+      gSvg.appendChild(t);
+    }
+  }
+
+  function drawMatrix(svg, kind, cue){
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const S = 28, X0 = 22, Y0 = 22;
+    N.forEach((n,i) => {
+      const t1 = el('text', {x:X0+i*S+S/2, y:14, 'text-anchor':'middle'}, 'font:600 10px var(--mono);fill:var(--text-3)'); t1.textContent = n; svg.appendChild(t1);
+      const t2 = el('text', {x:10, y:Y0+i*S+S/2+4, 'text-anchor':'middle'}, 'font:600 10px var(--mono);fill:var(--text-3)'); t2.textContent = n; svg.appendChild(t2);
+    });
+    for (let a=0; a<6; a++){
+      for (let b=0; b<6; b++){
+        const na = N[a], nb = N[b];
+        let fill = 'var(--surface-2)', txt = '', txtFill = 'var(--text)';
+        if (kind === 'edge'){
+          if (a === b) fill = 'var(--surface)';
+          else if (has(EST_E, na, nb)) fill = has(TRUE_E, na, nb) ? 'var(--text-2)' : 'var(--bad)';
+        } else {
+          if (R[a][b]) fill = (a===b) ? 'var(--cyc)' : 'var(--text-2)';
+        }
+        svg.appendChild(el('rect', {x:X0+b*S+1, y:Y0+a*S+1, width:S-2, height:S-2, rx:3}, 'fill:'+fill+';stroke:var(--border);stroke-width:1'));
+        if (kind === 'edge' && a === b){
+          svg.appendChild(el('line', {x1:X0+b*S+6, y1:Y0+a*S+S-6, x2:X0+b*S+S-6, y2:Y0+a*S+6}, 'stroke:var(--border);stroke-width:1'));
+        }
+        if (cue){
+          const isJI = (na===cue.j && nb===cue.i), isIJ = (na===cue.i && nb===cue.j);
+          if (kind === 'edge' && isJI){
+            svg.appendChild(el('rect', {x:X0+b*S+1.5, y:Y0+a*S+1.5, width:S-3, height:S-3, rx:3}, 'fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:4 3'));
+            if (has(EST_E, na, nb)){ txt = '×'; txtFill = 'var(--surface)'; }
+          }
+          if (kind === 'clos' && (isJI || isIJ)){
+            svg.appendChild(el('rect', {x:X0+b*S+1.5, y:Y0+a*S+1.5, width:S-3, height:S-3, rx:3}, 'fill:none;stroke:var(--accent);stroke-width:2.6'));
+            txt = isIJ ? '1' : '0';
+            txtFill = R[a][b] ? 'var(--surface)' : 'var(--accent)';
+          }
+        }
+        if (txt){
+          const t = el('text', {x:X0+b*S+S/2, y:Y0+a*S+S/2+5, 'text-anchor':'middle'}, 'font:700 13px var(--mono);fill:'+txtFill);
+          t.textContent = txt; svg.appendChild(t);
+        }
+      }
+    }
+    const lab = el('text', {x:X0+3*S, y:204, 'text-anchor':'middle'}, 'font:500 9px var(--mono);fill:var(--text-3)');
+    lab.textContent = kind === 'edge' ? 'row → column: direct edge' : 'row reaches column: R = 1';
+    svg.appendChild(lab);
+  }
+
+  const fmtRoute = r => r ? r.map(([a,b], k) => (k===0 ? a : '') + '→' + b).join('') : '';
+  function statusText(cue, overshoot){
+    const eS = document.getElementById('cxEdgeStatus');
+    const cS = document.getElementById('cxClosStatus');
+    if (!cue){
+      eS.innerHTML = 'No cue selected. The estimate has 7 edges; <b>3 are wrong</b> (D→C, D→F, F→B) and the true edge C→D is missing.';
+      cS.innerHTML = 'The diagonal flags <b>' + onCycle.join('</b> and <b>') + '</b>: they lie on the cycle B→F→B. A scalar acyclicity penalty reports one positive number for the whole graph; the closure says which nodes are involved.';
+      return;
+    }
+    const {i, j} = cue;
+    const present = has(EST_E, j, i);
+    const rev = route(EST_E, j, i);
+    let e = 'Forbids <b>' + j + '→' + i + '</b>. ';
+    const after = present ? route(EST_E.filter(([x,y]) => !(x===j && y===i)), j, i) : null;
+    if (present){ e += 'The estimate has that edge, so the exclusion removes it: <span class="ok">useful</span>' + (after ? ', yet ' + j + ' still reaches ' + i + ' through <b>' + fmtRoute(after) + '</b>.' : '.'); }
+    else if (rev) e += 'The estimate has no such edge, so the exclusion <span class="nil">changes nothing</span>, yet ' + j + ' still reaches ' + i + ' through <b>' + fmtRoute(rev) + '</b>.';
+    else e += 'The estimate has no such edge: <span class="nil">no effect</span>.';
+    e += ' It cannot ask for a path from ' + i + ' to ' + j + '.';
+    if (overshoot){
+      e += has(TRUE_E, i, j)
+        ? ' <br>Read as a direct-edge label, the cue adds ' + i + '→' + j + ', which here is a true edge (a 1-hop cue).'
+        : ' <br>Read as a direct-edge label, the cue adds <b>' + i + '→' + j + '</b>, an edge the true graph does not have: <span class="no">transitive overshoot</span>.';
+    }
+    eS.innerHTML = e;
+    const rij = R[ix[i]][ix[j]], rji = R[ix[j]][ix[i]];
+    let c = '';
+    c += rji ? '<b>R<sub>' + j + i + '</sub> = 1</b> now' + (rev ? ' (via ' + fmtRoute(rev) + (after ? ' and ' + fmtRoute(after) : '') + ')' : '') + ': the zero target <span class="no">pushes the gates on ' + (after ? 'both routes' : 'that route') + ' down</span>. '
+             : '<b>R<sub>' + j + i + '</sub> = 0</b> already: the zero target is <span class="ok">met</span>. ';
+    c += rij ? '<b>R<sub>' + i + j + '</sub> = 1</b>: the positive target is <span class="ok">met</span>.'
+             : '<b>R<sub>' + i + j + '</sub> = 0</b> now: the positive target <span class="no">asks for some path</span> from ' + i + ' to ' + j + ', without naming the edge.';
+    cS.innerHTML = c;
+  }
+
+  let current = 'none';
+  const tog = document.getElementById('overshootToggle');
+  function render(){
+    const cue = CUES[current];
+    tog.disabled = !cue;
+    drawGraph(cue, cue && tog.checked);
+    drawMatrix(eSvg, 'edge', cue);
+    drawMatrix(cSvg, 'clos', cue);
+    statusText(cue, cue && tog.checked);
+  }
+  document.getElementById('cueSeg').addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    [...ev.currentTarget.children].forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    current = b.dataset.cue;
+    render();
+  });
+  tog.addEventListener('change', render);
+  render();
+})();
+</script>
+<script>
+(function(){
+  // Reports the content height to the embedding page, which sizes this iframe to it
+  // (message {type:'smnc-widget-resize', height}). Same pattern as /demo/flow-mismatching/,
+  // except the height is measured on <body>: documentElement.scrollHeight is never smaller
+  // than the iframe's current height, so with it the frame could grow but never shrink.
+  function reportHeight(){
+    try {
+      var b = document.body;
+      var h = Math.ceil(Math.max(b.scrollHeight, b.getBoundingClientRect().height));
+      if (window.parent && window.parent !== window){
+        window.parent.postMessage({ type: 'smnc-widget-resize', height: h }, '*');
+      }
+    } catch (e) {}
+  }
+  window.smncReportHeight = reportHeight;
+  if (window.ResizeObserver) new ResizeObserver(reportHeight).observe(document.body);
+  window.addEventListener('load', reportHeight);
+  window.addEventListener('resize', reportHeight);
+  setTimeout(reportHeight, 50);
+  setTimeout(reportHeight, 500);
+  setTimeout(reportHeight, 1500);
+})();
+</script>
+</body>
+</html>
