@@ -182,7 +182,7 @@ $$
 \xi_t=X'_{\tau(t)}=\frac{X_t-tR}{\alpha(t)} .
 $$
 
-For $0<\tilde\gamma<1$ and $0<t<1$, $\tau(t)<t$: the successor clock runs slower,
+For $0<\tilde\gamma<1$ and $0\lt t\lt 1$, $\tau(t)\lt t$: the successor clock runs slower,
 because discounting shrinks the successor return. The query $\xi_t$ is a function of the
 current point and the transition alone.
 
