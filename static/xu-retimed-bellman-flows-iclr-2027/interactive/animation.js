@@ -71,11 +71,16 @@
   function markStates(){ DATA[st.env].states.forEach(function(s){ var b = $('st-' + s.id); if (b) b.setAttribute('aria-pressed', String(s.id) === st.state ? 'true' : 'false'); }); }
 
   var cvs = {};
+  // Panel heading, always two lines so every panel's plot starts at the same height:
+  // line 1 = method, line 2 = detail (config, or mean/std) with the metric on the right.
+  function head(name, detail, id, metric){
+    return '<div class="ph"><b>' + name + '</b><div class="ph2"><i>' + detail + '</i><span id="' + id + '">' + metric + '</span></div></div>';
+  }
   function buildPanels(){
     var D = DATA[st.env], P = $('panels'); P.innerHTML = ''; cvs = {};
     D.arms.forEach(function(a){
       var d = document.createElement('div'); d.className = 'panel'; d.style.setProperty('--c', D.colors[a]);
-      d.innerHTML = '<div class="ph"><b>' + D.arm_labels[a] + '</b><span id="w-' + a + '"></span></div>';
+      d.innerHTML = head(D.arm_labels[a].replace(/ \(.*\)$/, ''), (D.arm_labels[a].match(/\((.*)\)$/) || ['', ''])[1], 'w-' + a, '');
       var c = document.createElement('canvas'); c.setAttribute('data-h', '230'); c.setAttribute('data-h-stacked', '175'); c.setAttribute('role','img');
       c.setAttribute('aria-label', D.arm_labels[a] + ': flow paths over the velocity field with the endpoint histogram');
       d.appendChild(c); P.appendChild(d); cvs[a] = c;
@@ -232,8 +237,8 @@
     ['mean', 'sd'].forEach(function(which){
       ['ref'].concat(D.arms).forEach(function(a){
         var d = document.createElement('div'); d.className = 'panel'; d.style.setProperty('--c', D.colors[a] || '#555');
-        var name = a === 'ref' ? 'MC reference (' + D.ref.n + '/pt)' : D.arm_labels[a].replace(/ \(.*\)$/, '');
-        d.innerHTML = '<div class="ph"><b>' + name + ' · ' + (which === 'sd' ? 'std' : 'mean') + '</b><span id="w-' + a + '-' + which + '"></span></div>';
+        var name = a === 'ref' ? 'MC reference' : D.arm_labels[a].replace(/ \(.*\)$/, '');
+        d.innerHTML = head(name, which === 'sd' ? 'std' : 'mean', 'w-' + a + '-' + which, a === 'ref' ? D.ref.n + ' draws/pt' : '');
         var c = document.createElement('canvas'); c.setAttribute('data-h', '170'); c.setAttribute('data-aspect', '0.72'); c.setAttribute('role', 'img');
         c.setAttribute('aria-label', name + ': map of the return ' + (which === 'sd' ? 'standard deviation' : 'mean') + ' over the maze');
         d.appendChild(c); P.appendChild(d); cvs[a + '-' + which] = c;

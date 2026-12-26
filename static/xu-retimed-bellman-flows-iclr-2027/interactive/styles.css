@@ -30,9 +30,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--neg);outline-of
 .lab{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 10px 6px;display:flex;flex-direction:column;gap:4px}
-.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:3px solid var(--c);padding-top:6px}
-.ph b{font:600 .88rem var(--body);color:var(--c)}
-.ph span{font:500 .85rem var(--mono);font-variant-numeric:tabular-nums}
+.ph{display:flex;flex-direction:column;gap:1px;border-top:3px solid var(--c);padding-top:6px;min-width:0}
+.ph b{font:600 .88rem/1.35 var(--body);color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.ph2 i{font:500 .8rem/1.35 var(--body);font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ph span{font:500 .85rem/1.35 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 canvas{width:100%;display:block}
 .strip{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px}
 .note{font-size:.86rem;color:var(--muted);max-width:80ch;border-left:3px solid var(--rule);padding-left:12px}
