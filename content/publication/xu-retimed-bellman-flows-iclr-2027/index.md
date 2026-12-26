@@ -42,30 +42,11 @@ extra network evaluation.
 
 Accepted at **[ICLR 2027](https://iclr.cc)**.
 
-{{< figure src="figures/fig_framework.png" alt="Three ways to bootstrap a velocity: Value Flows, PCBF, and ReBF" caption="<span class=\"figure-number\">Figure 1: </span>**Three ways to bootstrap a velocity.** (a) Value Flows: same-time affine, but $Z_0\\neq X_0$. (b) PCBF: source-consistent and same-time, with a residual in $X_0$. (c) **ReBF:** retimed query, independent noise." width="95%" >}}
+{{< figure src="figures/fig_framework.png" alt="Three ways to bootstrap a velocity: Value Flows, PCBF, and ReBF" caption=`<span class="figure-number">Figure 1: </span>**Three ways to bootstrap a velocity.** (a) Value Flows: same-time affine, but $Z_0\neq X_0$. (b) PCBF: source-consistent and same-time, with a residual in $X_0$. (c) **ReBF:** retimed query, independent noise.` width="95%" >}}
 
 ---
 
-## Animated Demo {#animation}
-
-**Which successor point does the teacher read?** The same-time query (blue) sits off the
-current path; the retimed query $\xi_t=(X_t-tR)/\alpha(t)$ (red) lands exactly on the
-successor path at the slower clock $\tau(t)$.
-
-{{< figure src="figures/vid_clock.gif" alt="Animation of the same-time and retimed successor queries along the flow" caption="The retimed clock $\\tau(t)=\\gamma t/\\alpha(t)$ runs slower than $t$ (right). Its query lies on the successor path at every flow time (left)." width="100%" max_width="980px" >}}
-
-{{< figure src="figures/vid_centering.gif" alt="Animation of the binned regression target against the true velocity for retimed and same-time queries" caption="**Conditional centering.** Binned regression targets $\\mathbb E[u\\mid z]$ against the true velocity $v_t^\\star(z)$ as $t$ sweeps from 0 to 1: the retimed target stays on $v_t^\\star$, the same-time target tilts away." width="100%" max_width="980px" >}}
-
-**Learned return transport.** Particles flow from Gaussian noise at $t=0$ to the learned
-return law at $t=1$, against the exact law (dashed), for ReBF (red) and PCBF (blue).
-
-{{< figure src="figures/anim_generation_solitaire.gif" alt="ReBF and PCBF return transport on Solitaire" caption="Solitaire ($\\gamma=0.9$): heavy-tailed discrete return law." width="85%" max_width="900px" >}}
-
-{{< figure src="figures/anim_generation_discrete_mc_s10.gif" alt="ReBF and PCBF return transport on Discrete-MC" caption="Discrete Monte Carlo chain: multimodal finite-horizon return law." width="85%" max_width="900px" >}}
-
-{{< figure src="figures/anim_ogbench_point0.gif" alt="ReBF and PCBF return transport on OGBench pointmaze-teleport before the portal" caption="OGBench pointmaze-teleport, a state just before the portal, where the return law is multimodal (dashed: 10k Monte Carlo rollouts)." width="85%" max_width="900px" >}}
-
-### Training dynamics: ReBF vs PCBF vs Value Flows {#training-videos}
+## FlowCritics Comparison: ReBF vs PCBF vs Value Flows {#training-videos}
 
 The viewer below retrains the three critics with the paper's trainer and configuration (seed 0)
 and replays the learned flow over training. Pick an environment, then drag the checkpoint slider
@@ -85,6 +66,18 @@ function fit(){try{var d=f.contentDocument;if(d&&d.body){f.style.height=(d.docum
 f.addEventListener('load',function(){fit();try{new ResizeObserver(fit).observe(f.contentDocument.body);}catch(e){}});})();
 </script>
 {{< /rawhtml >}}
+
+---
+
+## Animated Demo {#animation}
+
+**Which successor point does the teacher read?** The same-time query (blue) sits off the
+current path; the retimed query $\xi_t=(X_t-tR)/\alpha(t)$ (red) lands exactly on the
+successor path at the slower clock $\tau(t)$.
+
+{{< figure src="figures/vid_clock.gif" alt="Animation of the same-time and retimed successor queries along the flow" caption=`The retimed clock $\tau(t)=\gamma t/\alpha(t)$ runs slower than $t$ (right). Its query lies on the successor path at every flow time (left).` width="100%" max_width="980px" >}}
+
+{{< figure src="figures/vid_centering.gif" alt="Animation of the binned regression target against the true velocity for retimed and same-time queries" caption=`**Conditional centering.** Binned regression targets $\mathbb E[u\mid z]$ against the true velocity $v_t^\star(z)$ as $t$ sweeps from 0 to 1: the retimed target stays on $v_t^\star$, the same-time target tilts away.` width="100%" max_width="980px" >}}
 
 ---
 
@@ -235,7 +228,7 @@ marginal field the critic already learns.
 <p style="font-size:15px">Simplified statements; the exact assumptions and full theorems are in Section 5 and the appendix of the paper.</p>
 {{< /rawhtml >}}
 
-{{< figure src="figures/clock_offset_bias.png" alt="Exact Gaussian self-loop: one-backup error, fixed-point error, and their ratio" caption="<span class=\"figure-number\">Figure 2: </span>**A small clock offset still gives a large fixed-point error.** Exact Gaussian self-loop for $\\tilde\\gamma\\in[0.5,0.999]$. (a) One-backup errors of the biased arms shrink as $\\tilde\\gamma\\to1$. (b) Their fixed-point errors approach nonzero values. (c) The ratio grows with the effective horizon $1/(1-\\tilde\\gamma)$. ReBF recovers the exact fixed point at every $\\tilde\\gamma$." width="95%" >}}
+{{< figure src="figures/clock_offset_bias.png" alt="Exact Gaussian self-loop: one-backup error, fixed-point error, and their ratio" caption=`<span class="figure-number">Figure 2: </span>**A small clock offset still gives a large fixed-point error.** Exact Gaussian self-loop for $\tilde\gamma\in[0.5,0.999]$. (a) One-backup errors of the biased arms shrink as $\tilde\gamma\to1$. (b) Their fixed-point errors approach nonzero values. (c) The ratio grows with the effective horizon $1/(1-\tilde\gamma)$. ReBF recovers the exact fixed point at every $\tilde\gamma$.` width="95%" >}}
 
 ---
 
@@ -266,11 +259,11 @@ ReBF has the lowest $W_1$ in every environment: $1.19$–$1.75\times$ lower than
 its best $\kappa$. Most critics get the mean nearly right. What separates them is the
 shape of the law.
 
-{{< figure src="figures/fig_flowmaps_4row.png" alt="Learned flow fields and generated return distributions for ReBF, PCBF, Value Flows and FLOQ" caption="<span class=\"figure-number\">Figure 3: </span>**Learned flow fields and return distributions.** Velocity streamlines, sample trajectories from $t=0$ to $t=1$, and terminal return histograms (purple) against Monte Carlo ground truth (dashed) for ReBF, PCBF, Value Flows and FLOQ." width="85%" >}}
+{{< figure src="figures/fig_flowmaps_4row.png" alt="Learned flow fields and generated return distributions for ReBF, PCBF, Value Flows and FLOQ" caption=`<span class="figure-number">Figure 3: </span>**Learned flow fields and return distributions.** Velocity streamlines, sample trajectories from $t=0$ to $t=1$, and terminal return histograms (purple) against Monte Carlo ground truth (dashed) for ReBF, PCBF, Value Flows and FLOQ.` width="85%" >}}
 
 ### Both retiming and decoupling are needed {#ablation}
 
-{{< figure src="figures/fig_composite.png" alt="Effect of correction weight, noise coupling, and training dynamics" caption="<span class=\"figure-number\">Figure 4: </span>**Why ReBF wins.** (a) Correction weight $\\kappa$ across clock and coupling variants: ReBF is best at full correction. (b) Noise coupling $\\rho_1$ at $\\kappa=1$: retiming helps under independent noise. (c) Training dynamics on Solitaire: decoupling the noise lowers PCBF's final $W_1$ by $2.7\\times$, and retiming lowers it by a further $2.1\\times$." width="95%" >}}
+{{< figure src="figures/fig_composite.png" alt="Effect of correction weight, noise coupling, and training dynamics" caption=`<span class="figure-number">Figure 4: </span>**Why ReBF wins.** (a) Correction weight $\kappa$ across clock and coupling variants: ReBF is best at full correction. (b) Noise coupling $\rho_1$ at $\kappa=1$: retiming helps under independent noise. (c) Training dynamics on Solitaire: decoupling the noise lowers PCBF's final $W_1$ by $2.7\times$, and retiming lowers it by a further $2.1\times$.` width="95%" >}}
 
 Neither change works alone. Retiming lowers $W_1$ under independent noise
 ($\rho_1=0$) but not under shared noise ($\rho_1=1$). For scalar returns, shared noise
@@ -278,7 +271,7 @@ already makes the same-time query recoverable, so retiming has nothing to fix th
 shared noise, a critic reused as its own teacher plateaus at a biased level: PCBF's
 Solitaire error falls and then rises.
 
-{{< figure src="figures/retime_ablation_longhorizon.png" alt="Retiming ablation in long-horizon policy evaluation" caption="<span class=\"figure-number\">Figure 5: </span>**Retiming still matters at realistic discounts.** Fixed expert policy on humanoidmaze-medium, humanoidmaze-large and antmaze-giant ($\\tilde\\gamma\\approx0.995$). Removing retiming, with everything else fixed, raises $W_1$ to the Monte Carlo law by $1.3$–$1.8\\times$." width="95%" >}}
+{{< figure src="figures/retime_ablation_longhorizon.png" alt="Retiming ablation in long-horizon policy evaluation" caption=`<span class="figure-number">Figure 5: </span>**Retiming still matters at realistic discounts.** Fixed expert policy on humanoidmaze-medium, humanoidmaze-large and antmaze-giant ($\tilde\gamma\approx0.995$). Removing retiming, with everything else fixed, raises $W_1$ to the Monte Carlo law by $1.3$–$1.8\times$.` width="95%" >}}
 
 ---
 
@@ -345,7 +338,7 @@ ReBF has a $3.8$–$7.3\times$ lower $W_1$ and a higher CVaR return on all six d
 PCBF's predicted laws sit well below the true returns of its own policy, so a CVaR
 extractor cannot tell safe actions from risky ones.
 
-{{< figure src="figures/risky_d4rl_returnlaw_seed0_state0.png" alt="Learned return distributions on Stochastic-D4RL" caption="<span class=\"figure-number\">Figure 6: </span>**Learned return laws on Stochastic-D4RL.** Each row is one dataset. Second column: predicted law (colored) against the Monte Carlo law of that method's policy (grey) from one start state. Third and fourth columns: $W_1$ averaged over 8 start states and the CVaR<sub>0.1</sub> return." width="90%" >}}
+{{< figure src="figures/risky_d4rl_returnlaw_seed0_state0.png" alt="Learned return distributions on Stochastic-D4RL" caption=`<span class="figure-number">Figure 6: </span>**Learned return laws on Stochastic-D4RL.** Each row is one dataset. Second column: predicted law (colored) against the Monte Carlo law of that method's policy (grey) from one start state. Third and fourth columns: $W_1$ averaged over 8 start states and the CVaR<sub>0.1</sub> return.` width="90%" >}}
 
 ### Long-horizon control {#long-horizon}
 

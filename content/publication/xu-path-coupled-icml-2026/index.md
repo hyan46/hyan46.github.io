@@ -35,7 +35,7 @@ variate** that trades controlled bias for variance reduction in critic training.
 
 Accepted at **[ICML 2026](https://icml.cc)** as a **regular-track presentation**.
 
-{{< figure src="figures/comparison.png" alt="Path-coupled Bellman geometry: uncoupled flows use independent noise; source-inconsistent flows violate the base prior at t=0; PCBF uses shared noise to preserve both the Gaussian source and the Bellman endpoint." caption="<span class=\"figure-number\">Figure 1: </span>**Path-coupled Bellman geometry.** Each panel shows a single current (blue) and successor (orange) return flow. **(a)** Uncoupled: independent source noise — flows are unrelated except in distribution. **(b)** Source-inconsistent: the successor starts from $R+\\gamma X_0$, violating the base prior at $t{=}0$. **(c)** **PCBF:** shared noise drives both flows, preserving the base prior at $t{=}0$ and the Bellman endpoint at $t{=}1$." width="100%" >}}
+{{< figure src="figures/comparison.png" alt="Path-coupled Bellman geometry: uncoupled flows use independent noise; source-inconsistent flows violate the base prior at t=0; PCBF uses shared noise to preserve both the Gaussian source and the Bellman endpoint." caption=`<span class="figure-number">Figure 1: </span>**Path-coupled Bellman geometry.** Each panel shows a single current (blue) and successor (orange) return flow. **(a)** Uncoupled: independent source noise — flows are unrelated except in distribution. **(b)** Source-inconsistent: the successor starts from $R+\gamma X_0$, violating the base prior at $t{=}0$. **(c)** **PCBF:** shared noise drives both flows, preserving the base prior at $t{=}0$ and the Bellman endpoint at $t{=}1$.` width="100%" >}}
 
 ---
 
@@ -144,13 +144,13 @@ We validate PCBF on three analytically tractable environments with known return 
 **Solitaire Dice** (heavy-tailed discrete returns), **Bernoulli MRP** (uniform return on
 $[0,2]$), and **Discrete Monte Carlo Chain** (multimodal finite-horizon returns).
 
-{{< figure src="figures/physics_combined.png" alt="Learned PCBF maps on Solitaire, Bernoulli, and Discrete MC toy environments" caption="<span class=\"figure-number\">Figure 2: </span>**Learned PCBF maps on toy environments.** Solitaire (top left), Bernoulli (top right), Discrete MC (bottom). PCBF recovers heavy-tailed, uniform, and multimodal return structures and closely matches ground-truth histograms." width="90%" >}}
+{{< figure src="figures/physics_combined.png" alt="Learned PCBF maps on Solitaire, Bernoulli, and Discrete MC toy environments" caption=`<span class="figure-number">Figure 2: </span>**Learned PCBF maps on toy environments.** Solitaire (top left), Bernoulli (top right), Discrete MC (bottom). PCBF recovers heavy-tailed, uniform, and multimodal return structures and closely matches ground-truth histograms.` width="90%" >}}
 
-{{< figure src="figures/toy22.png" alt="CDF comparison of PCBF vs Value Flows on toy environments" caption="<span class=\"figure-number\">Figure 3: </span>**Distributional accuracy on toy environments.** Learned return CDFs for PCBF and Value Flows (dcfm $\\in \\{0, 0.5, 1\\}$) versus ground-truth references. PCBF consistently tracks the reference CDFs; Value Flows degrades as dcfm increases, systematically underestimating return variance." width="90%" >}}
+{{< figure src="figures/toy22.png" alt="CDF comparison of PCBF vs Value Flows on toy environments" caption=`<span class="figure-number">Figure 3: </span>**Distributional accuracy on toy environments.** Learned return CDFs for PCBF and Value Flows (dcfm $\in \{0, 0.5, 1\}$) versus ground-truth references. PCBF consistently tracks the reference CDFs; Value Flows degrades as dcfm increases, systematically underestimating return variance.` width="90%" >}}
 
-{{< figure src="figures/two_ablation.png" alt="Hyperparameter sensitivity of PCBF vs Value Flows on Solitaire and Discrete MC" caption="<span class=\"figure-number\">Figure 4: </span>**Hyperparameter sensitivity (PCBF vs. Value Flows).** On Solitaire and Discrete MC, increasing Value Flows' dcfm coefficient degrades Wasserstein error, while PCBF's $\\lambda$-target remains robust across a wide range of values." width="90%" >}}
+{{< figure src="figures/two_ablation.png" alt="Hyperparameter sensitivity of PCBF vs Value Flows on Solitaire and Discrete MC" caption=`<span class="figure-number">Figure 4: </span>**Hyperparameter sensitivity (PCBF vs. Value Flows).** On Solitaire and Discrete MC, increasing Value Flows' dcfm coefficient degrades Wasserstein error, while PCBF's $\lambda$-target remains robust across a wide range of values.` width="90%" >}}
 
-{{< figure src="figures/variance_reduction.png" alt="Variance reduction via lambda control variates during training" caption="<span class=\"figure-number\">Figure 5: </span>**Variance reduction via $\\lambda$-parameterized control variates.** Larger $\\lambda$ yields smoother Bellman velocity regression loss trajectories (lower within-run standard deviation), validating the control-variate mechanism." width="80%" >}}
+{{< figure src="figures/variance_reduction.png" alt="Variance reduction via lambda control variates during training" caption=`<span class="figure-number">Figure 5: </span>**Variance reduction via $\lambda$-parameterized control variates.** Larger $\lambda$ yields smoother Bellman velocity regression loss trajectories (lower within-run standard deviation), validating the control-variate mechanism.` width="80%" >}}
 
 ---
 
@@ -161,7 +161,7 @@ finite-step Euler solver (10 NFE). Shared-noise coupling yields smaller **correc
 Bellman residuals** $r_{\mathrm{corr}}(t,N)$ than independent-noise ablations across
 solver budgets $N \in \{4,8,16,32\}$:
 
-{{< figure src="figures/nfe.png" alt="Corrected Bellman residual on Solitaire Dice for shared vs independent noise coupling" caption="<span class=\"figure-number\">Figure 6: </span>**Corrected Bellman residual** $r_{\\mathrm{corr}}(t,N)$ on Solitaire Dice. Shared-noise PCBF (blue) maintains lower residuals than independent-noise coupling (orange) across flow times and Euler budgets." width="80%" >}}
+{{< figure src="figures/nfe.png" alt="Corrected Bellman residual on Solitaire Dice for shared vs independent noise coupling" caption=`<span class="figure-number">Figure 6: </span>**Corrected Bellman residual** $r_{\mathrm{corr}}(t,N)$ on Solitaire Dice. Shared-noise PCBF (blue) maintains lower residuals than independent-noise coupling (orange) across flow times and Euler budgets.` width="80%" >}}
 
 ---
 
@@ -172,7 +172,7 @@ state-based manipulation domains and two pixel-based domains) plus eight D4RL Ad
 Baselines include distributional methods (IQN, CODAC, Value Flows), flow-based scalar
 critics (FloQ, FQL), and IQL.
 
-{{< figure src="figures/ogbench.png" alt="OGBench task illustrations" caption="<span class=\"figure-number\">Figure 7: </span>**OGBench tasks.** State-based cube, scene, and puzzle manipulation environments and pixel-based visual variants used in our evaluation." width="70%" >}}
+{{< figure src="figures/ogbench.png" alt="OGBench task illustrations" caption=`<span class="figure-number">Figure 7: </span>**OGBench tasks.** State-based cube, scene, and puzzle manipulation environments and pixel-based visual variants used in our evaluation.` width="70%" >}}
 
 ### Aggregated results {#quantitative}
 
