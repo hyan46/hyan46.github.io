@@ -1,7 +1,7 @@
 ---
 title: "Retimed Bellman Flows: Escaping the Impossible Triangle of Velocity Bootstrapping"
 author: ["Hao Yan"]
-tags: ["Software", "ReinforcementLearning", "DistributionalRL", "FlowMatching"]
+tags: ["Software", "ReinforcementLearning", "DistributionalRL", "FlowMatching", "ICLR", "featured"]
 draft: false
 featured: true
 layout: 'project-page'
@@ -12,7 +12,7 @@ authors:
 publication_types:
 - paper-conference
 publication: '*International Conference on Learning Representations (ICLR)*'
-date: '2027-01-01'
+date: '2026-12-17'
 year: '2027'
 url: /xu-retimed-bellman-flows-iclr-2027/
 url_pdf: 'https://arxiv.org/abs/2609.32828'
@@ -106,6 +106,45 @@ We ask for three properties of the bootstrapped target:
   $\rho_1=0$.
 
 {{< rawhtml >}}
+<style>
+  .pcbf-results-wrap { overflow-x: auto; margin: 1.25rem 0; }
+  table.pcbf-results {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    font-family: 'Noto Sans', sans-serif;
+    background: #fff;
+  }
+  table.pcbf-results th, table.pcbf-results td {
+    padding: 8px 10px;
+    text-align: center;
+    border-bottom: 1px solid #e6e6e6;
+  }
+  table.pcbf-results thead tr.group th {
+    background: #f5f7fa;
+    font-weight: 700;
+    border-bottom: 1px solid #d6d9df;
+  }
+  table.pcbf-results td.domain, table.pcbf-results th.domain {
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  table.pcbf-results tr.proposed {
+    background: #eaf3ff;
+    font-weight: 700;
+  }
+  table.pcbf-results tr.proposed td { border-bottom: 1px solid #c9def5; }
+  table.pcbf-results td.best { color: #0a66c2; font-weight: 700; }
+  table.pcbf-results caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.25rem 0 0.75rem 0;
+    font-size: 0.95rem;
+    color: #444;
+  }
+</style>
+
 <div class="pcbf-results-wrap">
 <table class="pcbf-results">
   <caption><strong>Table 1.</strong> Which design properties each flow critic satisfies.</caption>
