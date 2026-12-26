@@ -16,7 +16,7 @@ date: '2026-12-17'
 year: '2027'
 url: /xu-retimed-bellman-flows-iclr-2027/
 url_pdf: 'https://arxiv.org/abs/2609.32828'
-url_code: ''
+url_code: 'https://github.com/BoyangASU/retimed-bellman-flows'
 url_project: '/xu-retimed-bellman-flows-iclr-2027/'
 abstract: 'Flow critics learn return distributions by transporting Gaussian noise to Bellman endpoints via continuous velocity fields. While velocity bootstrapping stabilizes training by querying a successor teacher, existing methods face a structural dilemma: on straight paths, no residual-free same-time affine mapping can preserve Gaussian initial noise while maintaining an unbiased target. To overcome this limitation, we introduce Retimed Bellman Flows (ReBF). ReBF queries the teacher critic at a dynamically shifted earlier flow time, aligning intermediate student and teacher trajectories. By combining this retimed clock with fresh, decoupled noise generation, ReBF constructs a provably conditionally unbiased velocity target that preserves the Bellman fixed point and contracts under Wasserstein distances. Empirically, ReBF learns markedly more accurate return distributions than existing flow critics, remains competitive on standard offline control benchmarks, and yields substantial gains in long-horizon and risk-sensitive control.'
 summary: 'Flow-matching distributional RL that queries the successor teacher at a retimed, earlier flow time and generates the successor return with fresh noise. The bootstrapped velocity target is conditionally unbiased and the backup is conjugate to the Bellman map. More accurate return laws than PCBF and Value Flows, competitive offline RL on 38 OGBench and D4RL tasks, and large gains on long-horizon and risk-sensitive control.'
