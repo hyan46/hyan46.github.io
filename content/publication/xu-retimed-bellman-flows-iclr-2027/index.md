@@ -338,7 +338,7 @@ $\mathrm{CVaR}_{0.1}$. The clips show the first 500 steps of each episode, slowe
 {{< rawhtml >}}
 <style>
 .rebf-clips{display:flex;flex-direction:column;gap:1.6rem;margin:1.5rem auto;max-width:900px}
-.rebf-clip{margin:0}
+.rebf-clip{margin:0 !important;padding:0 !important}
 .rebf-clip video{display:block;width:100%;aspect-ratio:1288/552;height:auto;border-radius:6px;background:#dfe5ea}
 .rebf-clip figcaption{margin-top:.6rem;color:#555;font-size:.95rem;text-align:left}
 </style>
