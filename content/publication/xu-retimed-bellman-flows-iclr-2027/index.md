@@ -331,6 +331,44 @@ extractor cannot tell safe actions from risky ones.
 
 {{< figure src="figures/risky_d4rl_returnlaw_seed0_state0.png" alt="Learned return distributions on Stochastic-D4RL" caption=`<span class="figure-number">Figure 6: </span>**Learned return laws on Stochastic-D4RL.** Each row is one dataset. Second column: predicted law (colored) against the Monte Carlo law of that method's policy (grey) from one start state. Third and fourth columns: $W_1$ averaged over 8 start states and the CVaR<sub>0.1</sub> return.` width="90%" >}}
 
+The two clips below show the learned policies acting in the risky environments. In each clip,
+ReBF (left) and PCBF (right) start from the same state and choose actions by
+$\mathrm{CVaR}_{0.1}$. The clips show the first 500 steps of each episode, slowed down.
+
+{{< rawhtml >}}
+<style>
+.rebf-clips{display:flex;flex-direction:column;gap:1.6rem;margin:1.5rem auto;max-width:900px}
+.rebf-clip{margin:0}
+.rebf-clip video{display:block;width:100%;aspect-ratio:1288/552;height:auto;border-radius:6px;background:#dfe5ea}
+.rebf-clip figcaption{margin-top:.6rem;color:#555;font-size:.95rem;text-align:left}
+</style>
+<div class="rebf-clips">
+  <figure class="rebf-clip">
+    <video data-lazy-clip muted loop playsinline controls preload="none" poster="videos/rebf_vs_pcbf_hopper_poster.jpg" aria-label="Hopper-medium-replay: ReBF on the left keeps hopping while PCBF on the right falls">
+      <source data-src="videos/rebf_vs_pcbf_hopper.mp4" type="video/mp4">
+    </video>
+    <figcaption><strong>Video 1: Hopper-medium-replay, ReBF (left) vs PCBF (right).</strong> Two example episodes (7 and 10) where PCBF falls, at steps 212 and 234. ReBF is still hopping at step 500 in both. A red border marks a step where a random penalty hits. Over Table 4's evaluation, PCBF falls in 85% of Hopper episodes and ReBF in 3%.</figcaption>
+  </figure>
+  <figure class="rebf-clip">
+    <video data-lazy-clip muted loop playsinline controls preload="none" poster="videos/rebf_vs_pcbf_walker2d_poster.jpg" aria-label="Walker2d-medium-replay: ReBF on the left keeps walking while PCBF on the right falls">
+      <source data-src="videos/rebf_vs_pcbf_walker2d.mp4" type="video/mp4">
+    </video>
+    <figcaption><strong>Video 2: Walker2d-medium-replay, ReBF (left) vs PCBF (right).</strong> Two example episodes (1 and 18) where PCBF falls, at steps 241 and 391. ReBF is still walking at step 500 in both. A red border marks a step where a random penalty hits. Falls are rarer here: over Table 4's evaluation, PCBF falls in 29% of Walker2d episodes and ReBF in 5%.</figcaption>
+  </figure>
+</div>
+<script>
+(function(){
+  // Load and play each clip only when it scrolls into view; pause it when it leaves.
+  var vids = document.querySelectorAll('video[data-lazy-clip]');
+  function load(v){ if (v.dataset.loaded) return; v.querySelectorAll('source[data-src]').forEach(function(s){ s.src = s.dataset.src; }); v.load(); v.dataset.loaded = '1'; }
+  if (!('IntersectionObserver' in window)) { vids.forEach(function(v){ load(v); }); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target;
+    if (e.isIntersecting) { load(v); var p = v.play(); if (p && p.catch) p.catch(function(){}); } else if (!v.paused) { v.pause(); } }); }, {rootMargin:'200px 0px', threshold:0.25});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
+{{< /rawhtml >}}
+
 ### Long-horizon control {#long-horizon}
 
 On antmaze-teleport (episodes up to about 1,000 steps, with stochastic teleporters) and
