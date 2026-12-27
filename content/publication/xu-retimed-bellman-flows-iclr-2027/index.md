@@ -369,7 +369,7 @@ of the ten tasks.
 ## Resources {#resources}
 
 - **Paper (arXiv):** [arXiv:2609.32828](https://arxiv.org/abs/2609.32828)
-- **Code:** coming soon
+- **Code:** [github.com/BoyangASU/retimed-bellman-flows](https://github.com/BoyangASU/retimed-bellman-flows)
 - **Venue:** ICLR 2027
 - **Related:** [Path-Coupled Bellman Flows (ICML 2026)](/xu-path-coupled-icml-2026/)
 
