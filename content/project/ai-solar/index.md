@@ -58,4 +58,4 @@ Dynamic Bayesian networks that fuse multiple information sources to forecast sol
 
 ## Team and support {#team}
 
-Funded by the U.S. Department of Energy Solar Energy Technologies Office (Award DE-EE0009354) under its 2020 AI applications program: $750K with $380K cost share. PI: Hao Yan. [Program page](https://www.energy.gov/eere/solar/seto-2020-artificial-intelligence-applications-solar-energy)
+Funded by the U.S. Department of Energy Solar Energy Technologies Office (Award DE-EE0009354) under its 2020 AI applications program: $750K with USD 380K cost share. PI: Hao Yan. [Program page](https://www.energy.gov/eere/solar/seto-2020-artificial-intelligence-applications-solar-energy)
