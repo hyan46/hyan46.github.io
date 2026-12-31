@@ -29,9 +29,8 @@ observations reconstruct the damage map, without wasting travel.
 
 Accepted at the **SIAM International Conference on Data Mining (SDM 2026)**.
 
-{{< figure src="figures/method_loop.svg" alt="Loop: observed buildings train an ordinal deep kernel Gaussian process, which predicts damage and uncertainty everywhere; a cost-aware level-set rule picks the next site; the visit adds a new observation." caption=`The adaptive sampling loop.` width="100%" >}}
+{{< figure src="figures/fig1_framework.jpg" alt="Six-step adaptive sampling loop from prior data to a learned policy for a drone" caption=`The adaptive sampling loop (paper Fig. 1.1).` width="100%" >}}
 
----
 
 ## Motivation {#motivation}
 
@@ -45,6 +44,8 @@ collection adaptively raises three challenges:
 ---
 
 ## Method {#method}
+
+{{< figure src="figures/fig3_bo_framework.jpg" alt="Deep kernel mapping feeding an ordinal Gaussian process and a cost-aware level-set acquisition function" caption=`Deep kernel mapping and decision making (paper Fig. 3.1).` width="85%" >}}
 
 ### Ordinal deep kernel Gaussian process {#odgp}
 
@@ -84,13 +85,15 @@ On a $50\times 50$ grid with three damage hotspots and four levels, the agent re
 about **86% accuracy**. It sampled mostly along the boundaries between damage regions, and predictive
 uncertainty fell fastest where it had collected data.
 
+{{< figure src="figures/fig4_synthetic.jpg" alt="Ground truth damage map, predicted map and the sampling trajectory" caption=`Ground truth (a), prediction (b) and sampling path (c) on the synthetic map (paper Fig. 4.1).` width="100%" >}}
+
+{{< figure src="figures/fig4_uncertainty.jpg" alt="Six panels of predictive uncertainty from step 1 to step 99" caption=`Predictive uncertainty over the sampling steps (paper Fig. 4.2).` width="100%" >}}
+
 ### Tsunami case study {#tsunami}
 
 A simulated 500-year Cascadia Subduction Zone tsunami in Seaside, Oregon, generated with the Regional
 Resilience Determination (R2D) software: 1,000 buildings, six attributes each, four damage levels, and
 10 buildings observed at the start. Each strategy ran for 100 sampling steps.
-
-{{< figure src="figures/tsunami_results.svg" alt="Dot plot of accuracy and travel cost for six sampling strategies. The cost-aware ordinal deep kernel GP reaches 85 percent accuracy at travel cost 44.7." caption=`Accuracy and travel cost after 100 steps (mean and spread as reported in the paper).` width="100%" >}}
 
 | Strategy | Accuracy | Weighted F1 | Travel cost |
 |---|---|---|---|
@@ -106,6 +109,12 @@ Resilience Determination (R2D) software: 1,000 buildings, six attributes each, f
 - The ordinal deep kernel models are more accurate than the standard GP models. The cost-aware standard GP travels least, but is less accurate.
 
 ---
+
+{{< figure src="figures/fig4_travel_cost.jpg" alt="Cumulative travel cost over 100 steps for GP and deep GP strategies" caption=`Cumulative travel cost for the standard GP (left) and ordinal deep GP (right): cost-aware (CAF), no travel penalty (AF) and random (R) (paper Fig. 4.3).` width="100%" >}}
+
+{{< figure src="figures/fig4_trajectory.jpg" alt="Aerial map of Seaside with building damage levels and the sampling path" caption=`Sampling path over Seaside buildings, colored by damage level (paper Fig. 4.4).` width="75%" >}}
+
+{{< figure src="figures/fig4_maps.jpg" alt="Maps of true damage class, predicted class and model uncertainty" caption=`True and predicted damage levels and model uncertainty (paper Fig. 4.5).` width="100%" >}}
 
 ## Next steps {#next}
 

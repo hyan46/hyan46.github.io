@@ -40,6 +40,10 @@ A multimodal model that encodes sensor time series and fault event sequences tog
 
 [Paper page](/publication/huang-joint-generative-solar-tase-2026/) · [arXiv](https://arxiv.org/abs/2611.01425) · [DOI](https://doi.org/10.1109/TASE.2026.3753959)
 
+{{< figure src="figures/tase_architecture.jpg" alt="Encoder-decoder architecture: time series and events are encoded, fused by co-attention and decoded into predictions" caption=`Model architecture. Huang et al., IEEE T-ASE, Fig. 1.` width="100%" >}}
+
+{{< figure src="figures/tase_power_forecast.jpg" alt="Seven days of true and predicted power signal with uncertainty bands" caption=`Seven-day power forecast on a test sample: ground truth (blue), prediction and uncertainty band (red). Huang et al., Fig. 2.` width="100%" >}}
+
 ### Event sequences and time series for PV systems (IEEE CASE 2025)
 
 The conference study of this multimodal modeling direction received the **IEEE CASE 2025 Best Conference Paper Award**.

@@ -44,12 +44,18 @@ Most production systems still react to problems after they happen. This NSF proj
 - [Real-time production performance analysis using machine degradation signals: a two-machine case](/publication/kang-realtime-2018/) (IEEE CASE)
 - [Partially observable Markov decision process framework for operating condition optimization using real-time degradation signals](/publication/xu-pomdp-degradation-jqt-2025/) (Journal of Quality Technology, 2025)
 
+{{< figure src="figures/kang_degradation.png" alt="Degradation paths and the remaining-time distribution, before and after updating with new signals" caption=`The remaining-life distribution narrows as degradation signals arrive. Kang et al., IEEE T-ASE (2020), Fig. 3.` width="60%" >}}
+
+{{< figure src="figures/kang_system.png" alt="Degradation signals and remaining-life densities of two machines with the resulting system throughput" caption=`Machine degradation signals, remaining life and system throughput for a two-machine line (illustrative data). Kang et al. (2020), Fig. 5.` width="80%" >}}
+
 **Process-level monitoring and quality prediction**
 
 - [Deep multistage multi-task learning for quality prediction and diagnostics](/publication/haoyan-deep-2021/) · [code](https://github.com/hyan46/Deep-Multistage-Multi-Task-Learning-for-Quality-Prediction-of-Multistage-Manufacturing-Systems)
 - [A better monitoring statistic for profile monitoring via variational autoencoders](/publication/sergin-2021-toward/)
 - [Real-time detection of clustered events in video-imaging data with applications to additive manufacturing](/publication/yan-realtime-2021/)
 - [Edge computing accelerated defect classification for rolling image inspection](/publication/huang-edge-2021/)
+
+{{< figure src="figures/hotspot_frame.png" alt="False-color video frame showing the laser heating zone, spatters and a hot spot" caption=`A hot spot in a video frame from metal additive manufacturing (LHZ: laser heating zone). Yan et al., IISE Transactions (2021), Fig. 1.` width="60%" >}}
 
 ## Team and support {#team}
 

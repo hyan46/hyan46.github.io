@@ -39,6 +39,8 @@ HIV outbreak detection often depends on local health staff noticing a rise in ca
 - [Rapid detection of hot spots via tensor decomposition with applications to crime rate data](/publication/zhao-rapid-2021/)
 - [Adaptive resources allocation CUSUM for binomial count data monitoring with application to COVID-19 hotspot detection](/publication/hu-adaptive-2022/)
 
+{{< figure src="figures/gonorrhea_hotspots.png" alt="US maps of detected gonorrhea hot spots in five weeks" caption=`The related method applied to gonorrhea surveillance data (not HIV results). Zhao et al. (2019), Fig. 5.` width="100%" >}}
+
 ## Team and support {#team}
 
 NIH R21 (August 2022 to July 2024). Principal investigator: Sarah E. Holte. Team: Roxanne P. Kerani, Yajun Mei and Hao Yan (Co-I), working with the Washington State Department of Health.

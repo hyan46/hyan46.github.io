@@ -42,6 +42,10 @@ We build on the **Anatomically Constrained Dense U-Net (AC-UNet)**, which brings
 2. Develop an active learning strategy that reduces annotation effort.
 3. Validate clinically and assess diagnostic capability for decision support.
 
+{{< figure src="figures/acunet.png" alt="Workflow of the anatomically constrained Dense U-Net from labeled images and anatomical knowledge to segmented images" caption=`The anatomically constrained Dense U-Net. Zheng et al., IEEE T-ASE (2020), Fig. 1.` width="75%" >}}
+
+{{< figure src="figures/cbct_segmentation.png" alt="CBCT slices with manual, anatomically constrained and standard U-Net segmentations" caption=`CBCT slices with manual segmentation, our constrained model and a standard Dense U-Net; arrows mark its errors. Zheng et al. (2020), Fig. 3.` width="70%" >}}
+
 ## Publications from our team {#publications}
 
 - [Oral-anatomical knowledge-informed semi-supervised learning for 3D dental CBCT segmentation and lesion detection](/publication/lee-oral-anatomical-cbct-tase-2025/) (IEEE T-ASE, 2025)

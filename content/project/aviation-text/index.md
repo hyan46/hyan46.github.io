@@ -38,11 +38,15 @@ This NASA University Leadership Initiative project extends prognostics and healt
 - [Event extraction for aviation accident reports through attention-based multi-label classification](/publication/zhao-event-extraction-aiaa-2022/) (AIAA Aviation Forum, 2022)
 - [Hierarchical multilabel classification for fine-level event extraction from aviation accident reports](/publication/zhao-hierarchical-ijds-2025/) (INFORMS Journal on Data Science, 2025)
 
+{{< figure src="figures/event_prediction.png" alt="Hierarchical encoder, sequential model and hierarchical decoder unrolled over three events" caption=`Predicting the next event with a hierarchical encoder, a sequence model and a hierarchical decoder. Zhao et al., IEEE ICDE (2021), Fig. 1.` width="60%" >}}
+
 **Trajectory and weather modeling**
 
 - [Spatiotemporal anomaly detection and prediction of air traffic trajectory deviation using convective weather](/publication/zhao-spatiotemporal-2019/) (PHM Society, 2019)
 - [Data-driven trajectory prediction with weather uncertainties: a Bayesian deep learning approach](/publication/pang-data-2021/) (Transportation Research Part C, 2021)
 - [Bayesian spatio-temporal graph transformer network for multi-aircraft trajectory prediction](/publication/pang-bayesian-2022/) (Knowledge-Based Systems, 2022)
+
+{{< figure src="figures/trajectory_framework.png" alt="Pipeline from weather and flight plan data through feature extraction to sequence-to-sequence prediction" caption=`Trajectory prediction from flight plans and convective weather. Pang et al., Transportation Research Part C (2021), Fig. 2.` width="100%" >}}
 
 **Training**
 

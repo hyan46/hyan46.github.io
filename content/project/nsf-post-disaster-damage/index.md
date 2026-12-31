@@ -36,7 +36,11 @@ The work has three parts:
 
 ### Level-set, cost-aware Bayesian optimization (SDM 2026)
 
-We developed an **ordinal deep kernel Gaussian process** to model ordered damage levels, paired with a cost-aware, level-set acquisition function that steers an agent toward the boundaries between damage zones while penalizing travel. We tested it on a synthetic example and on tsunami damage data for 1,000 buildings in Seaside, Oregon, generated with the Regional Resilience Determination (R2D) software. After 100 sampling steps on the tsunami data:
+We developed an **ordinal deep kernel Gaussian process** to model ordered damage levels, paired with a cost-aware, level-set acquisition function that steers an agent toward the boundaries between damage zones while penalizing travel.
+
+{{< figure src="figures/sdm_framework.jpg" alt="Six-step adaptive sampling loop from prior data to a learned policy for a drone" caption=`The adaptive sampling loop. Xu et al., SDM 2026, Fig. 1.1.` width="100%" >}}
+
+We tested it on a synthetic example and on tsunami damage data for 1,000 buildings in Seaside, Oregon, generated with the Regional Resilience Determination (R2D) software. After 100 sampling steps on the tsunami data:
 
 | Sampling strategy (ordinal deep GP) | Accuracy | Travel cost |
 |---|---|---|
@@ -45,6 +49,8 @@ We developed an **ordinal deep kernel Gaussian process** to model ordered damage
 | Random sampling | 82% | 77.9 |
 
 [Project page](/xu-adaptive-sampling-sdm-2026/) · [arXiv](https://arxiv.org/abs/2608.02868)
+
+{{< figure src="figures/sdm_trajectory.jpg" alt="Aerial map of Seaside, Oregon with building damage levels and the sampling path" caption=`Path of the sampling agent over buildings in Seaside, Oregon, colored by damage level. Xu et al., SDM 2026, Fig. 4.4.` width="75%" >}}
 
 ### Multi-objective adaptive sampling (IJDRR 2025)
 

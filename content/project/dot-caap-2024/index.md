@@ -34,6 +34,8 @@ Moving hydrogen through aging pipelines raises new integrity questions. **KAI-MA
 
 **Causal analysis of pipeline incident data.** We built a risk-based maintenance framework for hydrogen gas pipelines that combines natural language processing with Bayesian causal networks. It extracts events from incident reports, learns causal structure with expert and language-model knowledge as soft constraints, and ranks the factors that drive accident severity, using PHMSA incident records and the European HIAD 2.0 hydrogen incident database.
 
+{{< figure src="figures/phmsa_causal_graphs.png" alt="Two causal graphs linking release, corrosion, rupture, leak, mechanical failure and explosion" caption=`Causal graphs over hydrogen incident factors learned with language-model constraints (HIAD 2.0 data). From the project poster by Feng, Liu and Yan.` width="100%" >}}
+
 [Project presentation (S. Feng, Y. Liu, H. Yan)](https://primis-meetings.phmsa.dot.gov/meetings/0499bb79-3321-4148-9120-766398d2e3b9/files/90ea33f9-4da2-4feb-8d61-ef6e40dd5c29/ASU_Casual_Discovery_on_PHMSA_Dataset.pdf)
 
 This line of work continues in the NSF [LEAP-HI LARAS](/project/leap-hi-laras/) project.

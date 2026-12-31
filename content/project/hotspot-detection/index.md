@@ -44,6 +44,14 @@ Large spatiotemporal data streams, from disease surveillance to engineering syst
 - [Rapid detection of hot spots via tensor decomposition with applications to crime rate data](/publication/zhao-rapid-2021/)
 - [Real-time detection of clustered events in video-imaging data with applications to additive manufacturing](/publication/yan-realtime-2021/)
 
+{{< figure src="figures/gonorrhea_map.png" alt="US maps of cumulative gonorrhea cases by state in six selected weeks" caption=`Cumulative gonorrhea cases by state in selected weeks, 2006 to 2018. Zhao et al. (2019), Fig. 1.` width="80%" >}}
+
+{{< figure src="figures/gonorrhea_hotspots.png" alt="US maps of detected hot spots in weeks 8, 19, 30, 42 and 51" caption=`Detected hot spots in selected weeks, showing a recurring pattern. Zhao et al. (2019), Fig. 5.` width="100%" >}}
+
+{{< figure src="figures/crime_hotspots.png" alt="US maps of crime-rate hot spots from two methods" caption=`Crime-rate hot spots found by the proposed SSR-Tensor method (top) and the SSD benchmark (bottom). Zhao et al., Journal of Applied Statistics, Fig. 6.` width="100%" >}}
+
+{{< figure src="figures/hotspot_detection.png" alt="Video frames and detected anomaly locations for the proposed method and ST-PCA" caption=`In one simulation run the proposed method signals at frame 53 and ST-PCA at frame 63. Yan et al., IISE Transactions (2021), Fig. 6.` width="60%" >}}
+
 **Monitoring under limited sensing**
 
 - [Adaptive partially observed sequential change detection and isolation](/publication/zhao-adaptive-2022/) · [code](https://github.com/hyan46/ExtendedTSSRP)
