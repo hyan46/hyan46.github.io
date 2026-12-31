@@ -16,4 +16,5 @@ date: '2025-01-01'
 year: '2025'
 pages: '1--26'
 abstract: 'Partially observable Markov decision process framework for operating condition optimization using real-time degradation signals'
+projects: ['prognostics-control']
 ---

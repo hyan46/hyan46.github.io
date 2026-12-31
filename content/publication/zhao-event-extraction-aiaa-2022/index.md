@@ -14,4 +14,5 @@ date: '2022-01-01'
 year: '2022'
 pages: '3831'
 abstract: 'Event Extraction for aviation accident reports through attention-based multi-label classification'
+projects: ['aviation-text']
 ---

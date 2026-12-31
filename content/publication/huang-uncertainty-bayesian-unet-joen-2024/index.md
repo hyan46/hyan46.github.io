@@ -21,4 +21,5 @@ volume: '50'
 number: '2'
 pages: '220--228'
 abstract: 'Uncertainty-based active learning by bayesian U-Net for multi-label cone-beam CT segmentation'
+projects: ['nih-aiden']
 ---

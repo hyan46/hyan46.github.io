@@ -16,4 +16,5 @@ volume: '65'
 number: '2'
 pages: '179--191'
 abstract: 'A Bayesian partially observable online change detection approach with Thompson sampling'
+projects: ['hotspot-detection']
 ---

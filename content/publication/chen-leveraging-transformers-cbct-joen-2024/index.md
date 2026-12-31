@@ -20,4 +20,5 @@ volume: '50'
 number: '10'
 pages: '1505--1514'
 abstract: 'Leveraging pretrained transformers for efficient segmentation and lesion detection in cone-beam computed tomography scans'
+projects: ['nih-aiden']
 ---

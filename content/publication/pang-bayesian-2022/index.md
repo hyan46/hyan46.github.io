@@ -17,4 +17,5 @@ year: '2022'
 volume: '249'
 pages: '108998'
 abstract: 'Bayesian spatio-temporal graph transformer network (b-star) for multi-aircraft trajectory prediction'
+projects: ['aviation-text']
 ---

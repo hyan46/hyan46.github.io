@@ -17,4 +17,5 @@ volume: '64'
 number: '4'
 pages: '502--512'
 abstract: 'Adaptive partially observed sequential change detection and isolation'
+projects: ['hotspot-detection']
 ---

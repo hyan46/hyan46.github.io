@@ -15,4 +15,5 @@ publication: '*Transactions of the American Nuclear Society*'
 date: '2025-01-01'
 year: '2025'
 abstract: 'Bayesian Optimization for Reactor Design Optimization'
+projects: ['bayesian-opt-reactor-design']
 ---

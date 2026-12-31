@@ -17,4 +17,5 @@ volume: '49'
 number: '7'
 pages: '1636--1662'
 abstract: 'Rapid detection of hot-spots via tensor decomposition with applications to crime rate data'
+projects: ['hotspot-detection']
 ---

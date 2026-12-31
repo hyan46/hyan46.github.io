@@ -17,4 +17,5 @@ volume: '50'
 number: '14'
 pages: '2889--2913'
 abstract: 'Adaptive resources allocation CUSUM for binomial count data monitoring with application to COVID-19 hotspot detection'
+projects: ['hotspot-detection']
 ---

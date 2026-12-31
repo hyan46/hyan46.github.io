@@ -17,4 +17,5 @@ volume: '36'
 number: '4'
 pages: '1247--1278'
 abstract: 'Tensor latent Dirichlet allocation with graph regularization for passenger travel patterns.'
+projects: ['hotspot-detection']
 ---

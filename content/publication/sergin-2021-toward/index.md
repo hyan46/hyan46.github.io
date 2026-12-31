@@ -23,7 +23,7 @@ image:
 #   Simply enter your project's folder or file name without extension.
 #   E.g. `projects = ["internal-project","prognostics-control"]` references `content/project/deep-learning/index.md`.
 #   Otherwise, set `projects = []`.
-projects: ["ai-manufacturing"]
+projects: ['ai-manufacturing', 'prognostics-control', 'hotspot-detection']
 publishDate: '2021-07-10T08:27:06.375526Z'
 publication_types:
 - article-journal

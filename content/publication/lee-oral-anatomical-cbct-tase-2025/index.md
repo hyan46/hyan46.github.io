@@ -20,4 +20,5 @@ year: '2025'
 volume: '22'
 pages: '11205--11218'
 abstract: 'Oral-anatomical knowledge-informed semi-supervised learning for 3D dental CBCT segmentation and lesion detection'
+projects: ['nih-aiden']
 ---

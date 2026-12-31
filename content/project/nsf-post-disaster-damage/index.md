@@ -10,8 +10,8 @@ image:
   caption: Post-disaster rapid damage assessment
   focal_point: Smart
 links:
-- name: "SDM 2026 paper"
-  url: "https://arxiv.org/abs/2608.02868"
+- name: "SDM page"
+  url: "/xu-adaptive-sampling-sdm-2026/"
 - name: "PCBF page"
   url: "/xu-path-coupled-icml-2026/"
 - name: "ReBF page"
@@ -44,7 +44,7 @@ We developed an **ordinal deep kernel Gaussian process** to model ordered damage
 | Same acquisition, no travel penalty | 83% | 64.1 |
 | Random sampling | 82% | 77.9 |
 
-[Paper page](/publication/xu-adaptive-sampling-sdm-2026/) · [arXiv](https://arxiv.org/abs/2608.02868)
+[Project page](/xu-adaptive-sampling-sdm-2026/) · [arXiv](https://arxiv.org/abs/2608.02868)
 
 ### Multi-objective adaptive sampling (IJDRR 2025)
 
@@ -65,7 +65,7 @@ We are extending the framework to coordinated multi-agent reconnaissance.
 
 ## Publications and products {#products}
 
-- B. Xu, M. Reisi Gahrooei, M. Ilbeigi, H. Yan. *Adaptive Sampling for Automated Post-Disaster Rapid Damage Assessment via Level-Set Cost-Aware Bayesian Optimization.* SIAM International Conference on Data Mining (SDM), 2026. [Paper page](/publication/xu-adaptive-sampling-sdm-2026/)
+- B. Xu, M. Reisi Gahrooei, M. Ilbeigi, H. Yan. *Adaptive Sampling for Automated Post-Disaster Rapid Damage Assessment via Level-Set Cost-Aware Bayesian Optimization.* SIAM International Conference on Data Mining (SDM), 2026. [Project page](/xu-adaptive-sampling-sdm-2026/)
 - H. Behrooz, M. Ilbeigi, M. Reisi Gahrooei. *Adaptive data collection for post-disaster rapid damage assessment: A multi-objective optimization approach.* International Journal of Disaster Risk Reduction, 130, 105851, 2025. [Article](https://doi.org/10.1016/j.ijdrr.2025.105851)
 - B. Xu, Q. Zou, S. Yang, H. Yan. *Path-Coupled Bellman Flows for Distributional Reinforcement Learning.* ICML, 2026. [Project page](/xu-path-coupled-icml-2026/)
 - B. Xu, S. Chen, H. Yan. *Retimed Bellman Flows: Escaping the Impossible Triangle of Velocity Bootstrapping.* ICLR, 2027. [Project page](/xu-retimed-bellman-flows-iclr-2027/)
