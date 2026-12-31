@@ -19,7 +19,7 @@ draft: false
 -   **Aug 2024**, promoted to **Associate Professor**, School of Computing and Augmented Intelligence, Arizona State University.
 -   **Jul 2024**, Jiuyun Hu graduated (now Leaptran Inc.); thesis on Tucker decomposition with graph structure and commonality/peculiarity. Earlier honors include INFORMS QSR Best Refereed Paper finalist (2023) and IISE QCRE Best Student Paper finalist (2022).
 -   **Sep 2025--Aug 2029**, LEAP-HI: **Sustainable Hydrogen Transport Pipeline Network with Learning-enabled Autonomous Risk Assessment Systems (LARAS)** funded (Co-PI; total \\$2M; my effort 20%). Team: Wenlong Zhang, Yiming Deng, Yongming Liu, Hanna Breetz.
--   **Sep 2023--Aug 2027**, NSF **Multi-Agent Adaptive Data Collection for Automated Post-Disaster Rapid Damage Assessment** funded (PI; total \\$550K; my effort 30%). Team: Mostafa Reisi, Mohammad Illbeigi.
+-   **Sep 2023--Aug 2026**, NSF **Multi-Agent Adaptive Data Collection for Automated Post-Disaster Rapid Damage Assessment** funded (PI; total \\$550K; my effort 30%). Team: Mostafa Reisi, Mohammad Ilbeigi.
 -   **Oct 2023--Sep 2027**, **Bayesian Optimization for Automatic Reactor Design Optimization** funded (PI; total \\$1M; my effort 40%). Team: Andi Wang.
 -   **2025**, began serving as **Associate Editor**, **Technometrics**; serving as **Chair**, INFORMS Quality, Statistics and Reliability (QSR) Section (Chair Elect 2024; Council 2022--2024).
 -   **May 2023**, our paper "Interpretation and visualization of distance covariance with additive decomposition of correlations formula" has been selected as the best paper award in IISE DAIS Track. Congratulations to my collaborator Andi Wang.

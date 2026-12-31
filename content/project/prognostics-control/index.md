@@ -4,7 +4,7 @@ author: ["Hao Yan"]
 date: 2020-03-19
 tags: ["Software", "Funded", "NSF"]
 draft: false
-summary: "Data-driven control for Manufacturing Systems"
+summary: "Real-time sensing, prognostics and proactive control for production systems"
 # Optional external URL for project (replaces project detail page).
 external_link: ""
 image:
@@ -12,8 +12,8 @@ image:
   focal_point: Smart
 
 links:
-- url: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=1922739&HistoricalAwards=false"
-  name: "link"
+- name: "NSF award"
+  url: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=1922739&HistoricalAwards=false"
 
 url_code: ""
 url_pdf: ""
@@ -26,8 +26,31 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 ---
 
-## Overall Information {#overall-information}
+## Overview {#overview}
 
-This project will contribute to the national prosperity by investigating a framework for factory-level production control using real-time equipment-level sensing data. Rapid advances in sensor technology, computer-controlled processes, high-performance computing, and internet-of-things (IoT) have the potential to improve the productivity of U.S. manufacturing significantly. However, current production systems remain predominately retrospective and responsive to adverse events because real-time analysis has not been sufficiently integrated in proactive decision support. This award investigates an approach based on hybridizing data-driven statistical methods and with product flow models to address the key challenges in real-time sensing, performance prediction, and proactive control of production systems. The knowledge developed from this research will enhance the understanding of the fundamental principles governing manufacturing systems operations from both theoretical and practical perspectives. The research is integrated with an education plan to enhance education and outreach activities in the minority and underrepresented groups.
+Most production systems still react to problems after they happen. This NSF project studies **proactive, factory-level production control** driven by real-time equipment sensing: estimate machine health from heterogeneous sensor data, predict how it affects production, and choose control actions before performance suffers.
 
-This project supports fundamental research to advance the state-of-the-art in prognostics, data fusion, and real-time production controls at both process and system levels in production environments. The research will investigate a new data-driven approach that combines Bayesian generative models, tensor data analytics, and data-fusion for prognostics to determine a process-level health condition index based on heterogeneous sensing data at different sampling rates. Process-specific health condition information will be integrated with system-level stochastic models for production performance prediction by synthesizing the input from sensor measurements and the output of process-level prediction. Finally, a data-driven sequential decision-making problem will be formulated to derive adaptive control actions that optimize the performance at both system and process levels in real-time. The developed methodology will be tested and validated using data from a small-scale university lab and collaborating industry partners, as well as open data sets published by the National Institute of Standards and Technology.
+## Approach {#approach}
+
+- A data-driven health index from Bayesian generative models, tensor analytics and data fusion across sensors with different sampling rates.
+- Integration of machine health with stochastic system-level models of production flow.
+- Sequential decision-making to derive adaptive control actions at process and system levels.
+
+## Results {#results}
+
+**Production performance and control**
+
+- [Performance evaluation of production systems using real-time machine degradation signals](/publication/kang-performance-2020/) (IEEE T-ASE)
+- [Real-time production performance analysis using machine degradation signals: a two-machine case](/publication/kang-realtime-2018/) (IEEE CASE)
+- [Partially observable Markov decision process framework for operating condition optimization using real-time degradation signals](/publication/xu-pomdp-degradation-jqt-2025/) (Journal of Quality Technology, 2025)
+
+**Process-level monitoring and quality prediction**
+
+- [Deep multistage multi-task learning for quality prediction and diagnostics](/publication/haoyan-deep-2021/) · [code](https://github.com/hyan46/Deep-Multistage-Multi-Task-Learning-for-Quality-Prediction-of-Multistage-Manufacturing-Systems)
+- [A better monitoring statistic for profile monitoring via variational autoencoders](/publication/sergin-2021-toward/)
+- [Real-time detection of clustered events in video-imaging data with applications to additive manufacturing](/publication/yan-realtime-2021/)
+- [Edge computing accelerated defect classification for rolling image inspection](/publication/huang-edge-2021/)
+
+## Team and support {#team}
+
+NSF CMMI award 1922739, total $400,747. Team: Feng Ju and Hao Yan (Co-PI), Arizona State University. [NSF award page](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1922739&HistoricalAwards=false)

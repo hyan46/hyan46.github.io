@@ -4,7 +4,7 @@ author: ["Hao Yan"]
 date: 2020-07-01
 tags: ["Software", "Funded", "DOE"]
 draft: false
-summary: "Predictive Maintenance for Solar PV Plant"
+summary: "Predictive maintenance for solar PV plants: fault prediction and power forecasting with uncertainty estimates"
 # Optional external URL for project (replaces project detail page).
 external_link: ""
 image:
@@ -12,8 +12,10 @@ image:
   focal_point: Smart
 
 links:
-- url: "https://www.energy.gov/eere/solar/seto-2020-artificial-intelligence-applications-solar-energy"
-  name: "link"
+- name: "DOE program"
+  url: "https://www.energy.gov/eere/solar/seto-2020-artificial-intelligence-applications-solar-energy"
+- name: "T-ASE preprint"
+  url: "https://arxiv.org/abs/2611.01425"
 
 url_code: ""
 url_pdf: ""
@@ -26,6 +28,30 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 ---
 
-## Overall Information {#overall-information}
+## Overview {#overview}
 
-This project uses artificial intelligence and machine learning methods to develop algorithms that will optimize operation and maintenance of photovoltaic (PV) power plants by detecting and classifying anomalies, predicting failures, and scheduling maintenance activities. Predictive maintenance is important to maintain the long-term financial performance of solar PV plants and reduce downtime. Real-time monitoring data such as power output, temperature, and weather information can be used to identify the common fault class patterns using a hierarchical generative model and probabilistic information fusion framework in the sensor level and system level. This project will use the power plant operated at Arizona State University and Arizona Public Service as the case study to demonstrate the proposed technology for predictive maintenance.
+Unplanned downtime hurts the long-term financial performance of photovoltaic (PV) plants. This project develops AI and machine learning methods for **predictive maintenance**: detecting and classifying anomalies, predicting failures and scheduling maintenance from real-time power, temperature and weather data. The case study uses PV plants operated by Arizona State University and Arizona Public Service.
+
+## Progress {#progress}
+
+### Joint generative model of fault events and sensor data (IEEE T-ASE)
+
+A multimodal model that encodes sensor time series and fault event sequences together, then generates future sensor trajectories and the timing and type of the next fault as sets of scenarios with uncertainty estimates. It was evaluated on data from the Red Rock Solar Site in Arizona.
+
+[Paper page](/publication/huang-joint-generative-solar-tase-2026/) · [arXiv](https://arxiv.org/abs/2611.01425) · [DOI](https://doi.org/10.1109/TASE.2026.3753959)
+
+### Event sequences and time series for PV systems (IEEE CASE 2025)
+
+The conference study of this multimodal modeling direction received the **IEEE CASE 2025 Best Conference Paper Award**.
+
+[Paper page](/publication/huang-multimodal-case-2025/)
+
+### Power generation forecasting (RSER 2024)
+
+Dynamic Bayesian networks that fuse multiple information sources to forecast solar plant power generation.
+
+[Paper page](/publication/zhang-power-rser-2024/) · [DOI](https://doi.org/10.1016/j.rser.2024.114691)
+
+## Team and support {#team}
+
+Funded by the U.S. Department of Energy Solar Energy Technologies Office (Award DE-EE0009354) under its 2020 AI applications program: $750K with $380K cost share. PI: Hao Yan. [Program page](https://www.energy.gov/eere/solar/seto-2020-artificial-intelligence-applications-solar-energy)

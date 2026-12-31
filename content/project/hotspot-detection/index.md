@@ -4,7 +4,7 @@ author: ["Hao Yan"]
 date: 2018-08-07
 tags: ["Software", "Funded", "NSF"]
 draft: false
-summary: "Adaptive Hotspots Detection for Pandemic Monitoring"
+summary: "Scalable spatiotemporal methods for early detection of hot spots and threats over networks"
 # Optional external URL for project (replaces project detail page).
 external_link: ""
 image:
@@ -12,8 +12,8 @@ image:
   focal_point: Smart
 
 links:
-- url: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=1830363&HistoricalAwards=false"
-  name: "link"
+- name: "NSF award"
+  url: "https://www.nsf.gov/awardsearch/showAward?AWD_ID=1830363&HistoricalAwards=false"
 
 url_code: ""
 url_pdf: ""
@@ -26,8 +26,39 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 ---
 
-## Overall Information {#overall-information}
+## Overview {#overview}
 
-This project aims to develop innovative machine learning and statistical algorithms for detecting, preventing, and responding to threats over networks. Two concrete applications are monitoring the threat of multi-antibiotic-resistant (MDR) gonorrhea from a network of clinics across the United States and monitoring HIV transmission in clusters of patients. The research has impact in many other practical applications, including biosurveillance, engineering, homeland security, finance, and public health, where large-scale spatial-temporal data streams are collected with the aim of rapid detection and prevention of threats. The research aims to develop crucial scalable algorithms and methods to effectively and efficiently monitor, analyze, and optimize responses in these situations. In addition, the project will integrate research and education by infusing the research findings into the curriculum and by involving Ph.D. students in research.
+Large spatiotemporal data streams, from disease surveillance to engineering systems, need threats to be spotted early. This collaborative NSF project developed scalable machine learning and statistical methods for detecting, predicting and responding to threats over networks, with applications including multidrug-resistant gonorrhea surveillance and HIV transmission clusters.
 
-This project aims to develop innovative algorithms for rapid threat detection by combining spatial-temporal models, ordinary differential equation (ODE) models with change-point detection, and multi-armed bandit and ensemble methods when monitoring large-scale spatial-temporal data over networks. In particular, efficient scalable algorithms are developed in three interrelated research tasks, including (1) rapid detection of threats by combining a "background + anomaly + noise" decomposition framework with sequential change-point detection; (2) predictive analytics of threats by applying multi-armed bandit algorithms and adaptive sampling in the changing environments to assess increasing risks at the population level; and (3) prescriptive analytics of threats by developing nested ensemble models based on calibrated ODE and data-driven spatial-temporal models so as to better assess the effects of prevention/intervention actions. Results of the project are expected to significantly advance the state of the art in spatial-temporal models, online learning, streaming data analysis, and large-scale inference.  :Software:Funded:NSF:  :Software:Funded:NSF:
+## Research tasks {#tasks}
+
+1. **Rapid detection:** a "background + anomaly + noise" decomposition combined with sequential change-point detection.
+2. **Predictive analytics:** multi-armed bandits and adaptive sampling to assess rising risk in changing environments.
+3. **Prescriptive analytics:** ensembles of calibrated differential-equation models and data-driven spatiotemporal models to assess interventions.
+
+## Selected results {#results}
+
+**Hot-spot and change detection**
+
+- [Rapid detection of hot spots by tensor decomposition with application to weekly gonorrhea data](/publication/zhao-rapid-2019/)
+- [Rapid detection of hot spots via tensor decomposition with applications to crime rate data](/publication/zhao-rapid-2021/)
+- [Real-time detection of clustered events in video-imaging data with applications to additive manufacturing](/publication/yan-realtime-2021/)
+
+**Monitoring under limited sensing**
+
+- [Adaptive partially observed sequential change detection and isolation](/publication/zhao-adaptive-2022/) · [code](https://github.com/hyan46/ExtendedTSSRP)
+- [A Bayesian partially observable online change detection approach with Thompson sampling](/publication/guo-bayesian-2023/)
+- [Thompson sampling-based partially observable online change detection for exponential families](/publication/guo-thompson-ijds-2024/)
+- [Adaptive change point monitoring for high-dimensional data](/publication/wu-adaptive-2021/)
+- [Adaptive resources allocation CUSUM for COVID-19 hotspot detection](/publication/hu-adaptive-2022/)
+
+**Also credited to this award**
+
+- [Individualized passenger travel pattern multi-clustering](/publication/li-individualized-dmkd-2022/)
+- [Hierarchical tree-based sequential event prediction for aviation accident reports](/publication/zhao-hierarchical-2021/)
+- [A better monitoring statistic for profile monitoring via variational autoencoders](/publication/sergin-2021-toward/)
+- [Deep multistage multi-task learning for quality prediction](/publication/haoyan-deep-2021/)
+
+## Team and support {#team}
+
+NSF DMS Algorithms for Threat Detection award 1830363, a collaboration with Yajun Mei. [NSF award page](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1830363&HistoricalAwards=false)

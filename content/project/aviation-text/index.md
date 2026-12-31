@@ -4,7 +4,7 @@ author: ["Hao Yan"]
 date: 2019-01-01
 tags: ["Software", "Funded", "Text-Mining", "NASA"]
 draft: false
-summary: "Aviation risk modeling by the accident report  text data"
+summary: "Learning from accident reports and trajectory data to assess risk in the National Airspace System"
 # Optional external URL for project (replaces project detail page).
 external_link: ""
 image:
@@ -12,8 +12,8 @@ image:
   focal_point: Smart
 
 links:
-- url: "https://uli.arc.nasa.gov/projects/1"
-  name: "link"
+- name: "NASA project"
+  url: "https://uli.arc.nasa.gov/projects/1"
 
 url_code: ""
 url_pdf: ""
@@ -26,6 +26,29 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 ---
 
-## Overall Information {#overall-information}
+## Overview {#overview}
 
-This is a NASA ULI project titled "Information Fusion for Real-Time National Air Transportation System Prognostics under Uncertainty" is funded by NASA. I serve as a Co-PI on the project to analyze the accident report data. [Here](https://uli.arc.nasa.gov/projects/1/) is the website for this ULI project.
+This NASA University Leadership Initiative project extends prognostics and health management from single pieces of equipment to the National Airspace System: assessing and predicting how its safety state evolves, with data-driven and physics-based models and explicit uncertainty. Our part focuses on learning from **accident report text** and flight trajectory data.
+
+## Progress {#progress}
+
+**Mining accident reports**
+
+- [Hierarchical tree-based sequential event prediction with application to aviation accident reports](/publication/zhao-hierarchical-2021/) (IEEE ICDE, 2021)
+- [Event extraction for aviation accident reports through attention-based multi-label classification](/publication/zhao-event-extraction-aiaa-2022/) (AIAA Aviation Forum, 2022)
+- [Hierarchical multilabel classification for fine-level event extraction from aviation accident reports](/publication/zhao-hierarchical-ijds-2025/) (INFORMS Journal on Data Science, 2025)
+
+**Trajectory and weather modeling**
+
+- [Spatiotemporal anomaly detection and prediction of air traffic trajectory deviation using convective weather](/publication/zhao-spatiotemporal-2019/) (PHM Society, 2019)
+- [Data-driven trajectory prediction with weather uncertainties: a Bayesian deep learning approach](/publication/pang-data-2021/) (Transportation Research Part C, 2021)
+- [Bayesian spatio-temporal graph transformer network for multi-aircraft trajectory prediction](/publication/pang-bayesian-2022/) (Knowledge-Based Systems, 2022)
+
+**Training**
+
+- Short course [AI for Air Traffic Safety Enhancement](https://www.aiaa.org/events-learning/courses-workshops/detail/ai-for-air-traffic-safety-enhancement-online-short-course) with AIAA.
+- Xinyu Zhao completed a PhD dissertation on hierarchical sequential event prediction from aviation accident reports (2022).
+
+## Team and support {#team}
+
+NASA ULI (June 2017 to June 2022), led by Arizona State University with Vanderbilt University, Carnegie Mellon University, Southwest Research Institute and Optimal Synthesis Inc. Hao Yan is a Co-PI. [NASA project page](https://uli.arc.nasa.gov/projects/1)

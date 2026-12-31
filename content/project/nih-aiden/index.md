@@ -4,16 +4,14 @@ author: ["Hao Yan"]
 date: 2022-09-01
 tags: ["Software", "Funded", "NIH"]
 draft: false
-summary: "AIDen"
+summary: "AI for segmenting, detecting and diagnosing jaw lesions in dental cone-beam CT"
 # Optional external URL for project (replaces project detail page).
-external_link: "https://www.sbir.gov/sbirsearch/detail/2299159"
+external_link: ""
 image:
   caption: AIDen
   focal_point: Smart
 
-links:
-- url: ""
-  name: "link"
+links: []
 
 url_code: ""
 url_pdf: ""
@@ -26,40 +24,32 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 ---
 
-## Overall Information {#overall-information}
+## Overview {#overview}
 
-Dental CBCT is a 3D imaging modality widely adopted to help dentists detect and diagnose jaw lesions. Due to
-minimum information loss (compared to conventional 2D radiography) and low radiation exposure (compared to
-conventional CT), it has become the “go-to” radiographic technique in various dental fields. Gaps: Accompanying
-the clear benefits of dental CBCT is an overwhelming amount of 3D data presented to clinicians. Clinician-based
-CBCT interpretation suffers from low inter-/intra-observer agreement and low accuracy. AI/Deep Learning (DL)
-holds great promise to automate CBCT image analysis and provide objective, accurate detection and diagnosis
-capabilities to support clinical decision. However, limited research has been done due to unique and significant
-challenges: (1) Dental CBCT provides 3D images composed of a complicated mix of different oral
-structures/contents, preventing the direct use of existing general-purse DL algorithms for image segmentation
-and calling for new DL designs. (2) AI/DL is known to be data-hungry. It is very difficult to obtain a large number
-of accurately-annotated CBCT images to train DL due to complex oral anatomy and inevitable human errors,
-which calls for efficient strategies to reduce annotation effort for DL training. (3) Due to these challenges, the
-current software systems used to assist clinicians in dental CBCT interpretation do not provide advanced AI-
-based lesion detection and diagnosis capabilities, which makes this STTR project timely and important. We
-recently developed a DL algorithm that integrates unique oral anatomy into the DL design, namely
-“Anatomically-Constrained dense UNet (AC-UNet)”. In addition to improving accuracy, AC-UNet is also
-annotation-efficient as it is not only trained using CBCT images but also constrained by anatomical domain
-knowledge through novel mathematical encoding and posterior regularization-based optimization. Applied to a
-preliminary dataset of CBCTs with periapical lesions indicative of Apical Periodontitis (AP), AC-UNet achieved
-high accuracy in segmentation and lesion detection on CBCT images and outperformed state-of-the-art DL
-algorithms. Our long-term goal is to develop the first-ever AI-based software system called “AIDen” to perform
-automatic segmentation, lesion detection, and differential diagnosis based on dental CBCT for a variety of jaw
-lesions/diseases with high accuracy, reliability, and reproducibility. AIDen will assist clinicians in providing
-optimal treatment decision for each patient. Our Phase-I goal is to develop and test the feasibility of AIDen for
-lesion detection and differential diagnosis focusing on AP, a highly-prevalent jaw lesion/disease. Three aims
-are: (1) Optimize design: to develop an extension of AC-UNet to integrate a broader range of different types of
-oral-anatomical knowledge into the DL design; (2) Optimize training: to develop an Active Learning strategy to
-further improve annotation efficiency of AC-UNet training; (3) Clinical validation and preliminary assessment of
-diagnosis capability for clinical decision support. All aims will lay groundwork for Phase-II when an end-to-end
-AIDen system will be built and validated using multi-site datasets and address a variety of jaw lesions/diseases.The public health relevance of this project is to provide an Artificial Intelligence (AI)-based clinical decision
-support system, AIDen, to facilitate dental CBCT-based automatic segmentation, lesion detection, and
-differential diagnosis for a variety of jaw lesions/diseases with high accuracy, reliability, and reproducibility.
-AIDen will assist clinicians to provide optimal treatment decision for each individual patient. Our technology can
-be used by clinicians from a variety of dental fields such as endodontics, oral surgery, and oral medicine, and in
-a variety of settings including private practices, hospitals/clinics, medical/dental schools, and research institutes.
+Dental cone-beam CT (CBCT) is a 3D imaging technique widely used to find and diagnose jaw lesions, but the volume of data is hard for clinicians to read consistently. **AIDen** is an AI-based system for automatic segmentation, lesion detection and differential diagnosis of jaw lesions from dental CBCT.
+
+## The challenge {#challenge}
+
+- CBCT volumes mix many oral structures, so general-purpose segmentation models do not transfer directly.
+- Accurately annotated CBCT images are scarce and costly, which calls for annotation-efficient training.
+- Existing clinical software offers little AI-based lesion detection or diagnosis support.
+
+## Approach and aims {#aims}
+
+We build on the **Anatomically Constrained Dense U-Net (AC-UNet)**, which brings oral-anatomical knowledge into the deep learning design through mathematical encoding and posterior regularization. The Phase I aims, focused on apical periodontitis, were:
+
+1. Extend AC-UNet to integrate a broader range of oral-anatomical knowledge.
+2. Develop an active learning strategy that reduces annotation effort.
+3. Validate clinically and assess diagnostic capability for decision support.
+
+## Publications from our team {#publications}
+
+- [Oral-anatomical knowledge-informed semi-supervised learning for 3D dental CBCT segmentation and lesion detection](/publication/lee-oral-anatomical-cbct-tase-2025/) (IEEE T-ASE, 2025)
+- [Leveraging pretrained transformers for efficient segmentation and lesion detection in CBCT scans](/publication/chen-leveraging-transformers-cbct-joen-2024/) (Journal of Endodontics, 2024)
+- [Uncertainty-based active learning by Bayesian U-Net for multi-label cone-beam CT segmentation](/publication/huang-uncertainty-bayesian-unet-joen-2024/) (Journal of Endodontics, 2024)
+- [Combining anatomical constraints and deep learning for 3-D CBCT dental image multi-label segmentation](/publication/huang-combining-2021/) (IEEE ICDE, 2021)
+- [Anatomically constrained deep learning for automating dental CBCT segmentation and lesion detection](/publication/zheng-anatomicallyconstrained-2020/) (IEEE T-ASE, 2020; earlier work behind AC-UNet)
+
+## Team and support {#team}
+
+NIH STTR Phase I (September 2022 to August 2024), awarded to MS Technologies Corporation with Jing Li as principal investigator, with our group at Arizona State University.
